@@ -275,21 +275,16 @@ SITE_DOMAIN = config("SITE_DOMAIN", default="americanmunchkinhouse.com")
 GOOGLE_SITE_VERIFICATION = config("GOOGLE_SITE_VERIFICATION", default="")
 BING_SITE_VERIFICATION = config("BING_SITE_VERIFICATION", default="")
 GA_MEASUREMENT_ID = config("GA_MEASUREMENT_ID", default="")  # e.g. G-XXXXXXXXXX or AW-XXXXXXXXX
-SITE_PHONE = config("SITE_PHONE", default="+17208196325")  # Google Voice contact number, E.164 format
-WHATSAPP_NUMBER = config("WHATSAPP_NUMBER", default="")  # digits only, e.g. 15551234567
 TWITTER_HANDLE = config("TWITTER_HANDLE", default="")
 
 SITE_DEFAULT_DESCRIPTION = (
-    "American Munchkin House raises healthy, home-raised Munchkin kittens for sale at $800 to $1,000. "
-    "Vet-checked, vaccinated, microchipped, with a written health guarantee and safe delivery support."
+    "Meet home-raised Munchkin kittens through individual profiles, current photos and thoughtful care information. "
+    "Learn about the breed and take time to choose a companion."
 )
 SITE_DEFAULT_KEYWORDS = (
-    "munchkin kittens for sale, munchkin cat breeder, munchkin kittens near me, short leg cats for sale, "
-    "longhair munchkin kittens, shorthair munchkin kittens, affordable munchkin kittens, "
-    "calico munchkin kitten, tabby munchkin kitten, munchkin cattery, healthy munchkin kittens"
+    "munchkin kittens, munchkin cat breed guide, longhair munchkin kittens, shorthair munchkin kittens, "
+    "calico munchkin kitten, tabby munchkin kitten, kitten care, munchkin cattery"
 )
-SITE_LOCATION_SUMMARY = "Serving families across the United States"
-SITE_SERVICE_AREAS = ["United States"]
 
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "dashboard:overview"

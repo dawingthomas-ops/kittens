@@ -3,12 +3,11 @@ import re
 import uuid
 from datetime import timedelta
 from decimal import Decimal
-from html import unescape
 from io import BytesIO
-from urllib.parse import parse_qs, urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.staticfiles import finders
 from django.core.cache import cache
 from django.core import mail
 from django.core.exceptions import ValidationError
@@ -101,21 +100,52 @@ class PublicPageTests(TestCase):
         self.assertContains(manifest, '"name": "American Munchkin House"')
         self.assertContains(manifest, '"short_name": "Munchkin House"')
 
-    def test_google_voice_and_email_are_public_contact_methods(self):
-        self.assertEqual(settings.ADMIN_NOTIFICATION_EMAIL, "dawingthomas@gmail.com")
+    def test_homepage_uses_the_supplied_family_photo_as_its_hero(self):
+        response = self.client.get("/")
+        self.assertIsNotNone(finders.find("img/home-family-cats.jpg"))
+        self.assertContains(response, "home-family-cats")
+        self.assertContains(response, "A woman at home holding two fluffy cats beside a decorated tree.")
+        self.assertContains(response, "A family moment with two cats.")
+
+    def test_homepage_adoption_steps_do_not_require_a_video_call(self):
+        response = self.client.get("/")
+        self.assertEqual(len(response.context["journey_steps"]), 3)
+        self.assertContains(response, "Pick your kitten")
+        self.assertContains(response, "Reserve with a deposit")
+        self.assertContains(response, "Bring them home")
+        self.assertNotContains(response, "Meet on video")
+        self.assertNotContains(response, "meet over video")
+
+    def test_public_pages_hide_business_phone_location_and_price_ranges(self):
         site_settings = SiteSettings.load()
-        site_settings.contact_email = "dawingthomas@gmail.com"
         site_settings.contact_phone = "+1 (720) 819-6325"
+        site_settings.whatsapp_number = "17208196325"
+        site_settings.city = "Dallas"
+        site_settings.state = "Texas"
         site_settings.save()
 
-        footer = self.client.get("/")
-        self.assertContains(footer, "mailto:dawingthomas@gmail.com")
-        self.assertContains(footer, "tel:+17208196325")
-        self.assertContains(footer, "sms:+17208196325")
-        contact = self.client.get("/contact/")
-        self.assertContains(contact, "dawingthomas@gmail.com")
-        self.assertContains(contact, "Google Voice")
-        self.assertContains(contact, "sms:+17208196325")
+        from core.landing_pages import LANDING_PAGES
+        urls = ["/", "/kittens/", "/kitten-match/", "/about/", "/faq/", "/delivery/",
+                "/contact/", "/reviews/", "/reviews/submit/", f"/reserve/{self.kitten.slug}/"]
+        urls += [f"/{slug}/" for slug in LANDING_PAGES]
+        range_pattern = r"\$?\s*800\s*(?:-|–|—|to|through)\s*\$?\s*1,?000"
+        for url in urls:
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 200, url)
+            html = response.content.decode()
+            self.assertNotIn("+1 (720) 819-6325", html, url)
+            self.assertNotIn("+17208196325", html, url)
+            self.assertNotIn("7208196325", html, url)
+            self.assertNotIn("Dallas", html, url)
+            self.assertNotIn("Texas", html, url)
+            self.assertNotIn("wa.me", html, url)
+            self.assertNotRegex(html, range_pattern, url)
+            self.assertNotIn("author_city_state", html, url)
+        public_settings = self.client.get("/").context["site_settings"]
+        self.assertFalse(hasattr(public_settings, "contact_phone"))
+        self.assertFalse(hasattr(public_settings, "whatsapp_number"))
+        self.assertFalse(hasattr(public_settings, "city"))
+        self.assertFalse(hasattr(public_settings, "state"))
 
     def test_reviews_page_shows_all_supplied_photos_as_gallery_not_reviews(self):
         response = self.client.get("/reviews/")
@@ -197,12 +227,14 @@ class PublicPageTests(TestCase):
         crumbs = next(b for b in self.ld_blocks(self.kitten.get_absolute_url()) if b.get("@type") == "BreadcrumbList")
         self.assertEqual(len(crumbs["itemListElement"]), 3)
 
-    def test_filters_work_and_price_cap_enforced(self):
+    def test_filters_work_by_trait_without_price_range_controls(self):
         make_kitten("Tom", gender="male", coat_length="shorthair", price=850)
         r = self.client.get("/kittens/?gender=male")
         self.assertContains(r, "Tom"); self.assertNotContains(r, "Luna")
         r = self.client.get("/kittens/?max_price=850")
-        self.assertContains(r, "Tom"); self.assertNotContains(r, "Luna")
+        self.assertContains(r, "Tom"); self.assertContains(r, "Luna")
+        self.assertNotContains(r, 'name="max_price"')
+        self.assertNotContains(r, "AggregateOffer")
 
     def test_fetch_header_returns_partial_only(self):
         r = self.client.get("/kittens/", HTTP_X_REQUESTED_WITH="fetch")
@@ -229,12 +261,12 @@ class PublicPageTests(TestCase):
         calm = make_kitten("Calmy", energy="calm", coat_length="longhair", price=800)
         wild = make_kitten("Wildy", energy="adventurous", coat_length="shorthair", price=1000)
         res = best_matches(Kitten.objects.filter(pk__in=[calm.pk, wild.pk]),
-                           {"coat": "longhair", "energy": "calm", "budget": Decimal(900)})
+                           {"coat": "longhair", "energy": "calm"})
         self.assertEqual(res[0]["kitten"], calm)
         self.assertGreater(res[0]["percent"], res[1]["percent"])
-        r = self.client.get("/kitten-match/?go=1&coat=longhair&energy=calm&budget=999999")
-        self.assertContains(r, "% match")  # out-of-range budget is clamped, not a crash
-        self.assertEqual(self.client.get("/kitten-match/?go=1&budget=abc").status_code, 200)
+        r = self.client.get("/kitten-match/?go=1&coat=longhair&energy=calm")
+        self.assertContains(r, "% match")
+        self.assertEqual(self.client.get("/kitten-match/?go=1&coat=longhair").status_code, 200)
 
     def test_match_does_not_treat_unconfirmed_traits_as_mismatches(self):
         kitten = make_kitten(
@@ -300,7 +332,7 @@ class FormFlowTests(TestCase):
             follow=True,
         )
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "No need to send a second email")
+        self.assertContains(response, "check your spam folder")
         self.assertNotContains(response, "mail.google.com")
 
     def test_duplicate_reservation_submission_sends_no_duplicate_emails(self):
@@ -312,30 +344,12 @@ class FormFlowTests(TestCase):
         self.assertEqual(Reservation.objects.count(), 1)
         self.assertEqual(len(mail.outbox), 2)
 
-    def test_google_voice_choice_opens_prefilled_text_to_business_number(self):
-        response = self.client.post(
-            f"/reserve/{self.kitten.slug}/",
-            self.reserve_payload(message_channel="sms", message="Could you send a video?"),
-            follow=True,
-        )
+    def test_reservation_form_uses_email_without_business_phone_or_text_option(self):
+        response = self.client.get(f"/reserve/{self.kitten.slug}/")
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Open prefilled text to our Google Voice number")
-        self.assertEqual(Reservation.objects.get().message_channel, Reservation.MessageChannel.GOOGLE_VOICE)
-        page = unescape(response.content.decode())
-        sms_href = re.search(r'href="(sms:[^\"]+)"', page).group(1)
-        self.assertEqual(urlsplit(sms_href).path, "+17208196325")
-        body = parse_qs(urlsplit(sms_href).query)["body"][0]
-        self.assertIn("Kitten: Luna", body)
-        self.assertIn("Could you send a video?", body)
-        self.assertIn(self.kitten.get_absolute_url(), body)
-
-    def test_invalid_message_channel_does_not_create_reservation(self):
-        response = self.client.post(
-            f"/reserve/{self.kitten.slug}/",
-            self.reserve_payload(message_channel="carrier-pigeon"),
-        )
-        self.assertEqual(response.status_code, 422)
-        self.assertEqual(Reservation.objects.count(), 0)
+        self.assertNotContains(response, "Google Voice")
+        self.assertNotContains(response, "message_channel")
+        self.assertNotContains(response, "sms:")
 
     def test_phone_required_when_phone_preferred(self):
         r = self.client.post(f"/reserve/{self.kitten.slug}/", self.reserve_payload(contact_preference="phone"))

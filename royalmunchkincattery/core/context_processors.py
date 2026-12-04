@@ -1,4 +1,4 @@
-import re
+from types import SimpleNamespace
 
 from django.conf import settings
 from django.db import DatabaseError
@@ -8,15 +8,21 @@ from .models import SiteSettings
 
 
 def site_meta(request):
-    """Injects site-wide SEO + business info into every template context."""
+    """Inject site-wide SEO and only public-facing site settings."""
     try:
         site_settings = SiteSettings.load()
     except DatabaseError:  # e.g. before the first migration
         site_settings = SiteSettings()
 
-    whatsapp = (site_settings.whatsapp_number or settings.WHATSAPP_NUMBER or "").strip().lstrip("+")
-    phone = (site_settings.contact_phone or settings.SITE_PHONE or "").strip()
-    phone_uri = re.sub(r"(?<!^)\+", "", re.sub(r"[^\d+]", "", phone))
+    public_settings = SimpleNamespace(
+        tagline=site_settings.tagline,
+        contact_email=site_settings.contact_email,
+        instagram_url=site_settings.instagram_url,
+        facebook_url=site_settings.facebook_url,
+        tiktok_url=site_settings.tiktok_url,
+        youtube_url=site_settings.youtube_url,
+        same_as=site_settings.same_as,
+    )
 
     return {
         "SITE_NAME": settings.SITE_NAME,
@@ -28,14 +34,7 @@ def site_meta(request):
         "GA_MEASUREMENT_ID": settings.GA_MEASUREMENT_ID,
         "SITE_DEFAULT_DESCRIPTION": settings.SITE_DEFAULT_DESCRIPTION,
         "SITE_DEFAULT_KEYWORDS": settings.SITE_DEFAULT_KEYWORDS,
-        "SITE_LOCATION_SUMMARY": settings.SITE_LOCATION_SUMMARY,
-        "SITE_SERVICE_AREAS": settings.SITE_SERVICE_AREAS,
         "TWITTER_HANDLE": settings.TWITTER_HANDLE,
-        "MIN_PRICE": settings.KITTEN_MIN_PRICE,
-        "MAX_PRICE": settings.KITTEN_MAX_PRICE,
-        "CONTACT_PHONE": phone,
-        "CONTACT_PHONE_URI": phone_uri,
-        "WHATSAPP_NUMBER": whatsapp,
-        "site_settings": site_settings,
+        "site_settings": public_settings,
         "FOOTER_LANDING_LINKS": [(slug, p["nav_label"]) for slug, p in LANDING_PAGES.items()],
     }

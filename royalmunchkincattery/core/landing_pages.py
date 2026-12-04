@@ -6,91 +6,90 @@ own copy, sections and FAQ so search engines see distinct, useful documents
 (thin/duplicate keyword pages are discounted by Google). Edit freely - the
 views, URLs, sitemap, schema and navigation are all generated from this dict.
 
-`{price_range}` is replaced with the live price range from settings.
 `filters` pre-selects kittens shown on the page and the "see all" link.
 """
 
 LANDING_PAGES = {
     "munchkin-kittens-for-sale": {
         "nav_label": "Munchkin kittens for sale",
-        "meta_title": "Munchkin Kittens for Sale | $800-$1,000 | American Munchkin House",
-        "meta_description": "Healthy, home-raised Munchkin kittens for sale at {price_range}. Vet-checked, vaccinated, microchipped, with a written health guarantee. Browse available kittens.",
+        "meta_title": "Munchkin Kittens for Sale | American Munchkin House",
+        "meta_description": "Meet home-raised Munchkin kittens through individual photos, care notes and health information. Explore current profiles.",
         "meta_keywords": "munchkin kittens for sale, munchkin kitten for sale, munchkin cat for sale, short leg kittens for sale, munchkin cattery",
         "h1": "Munchkin kittens for sale",
-        "intro": "Every kitten at American Munchkin House is born and raised in our home, handled daily from the first week, and priced openly between {price_range}. No bidding, no hidden fees, no surprises.",
+        "intro": "Every kitten at American Munchkin House is born and raised in our home, handled daily from the first week, and introduced to ordinary household life. Explore each profile for current photos, care notes and the details we have confirmed.",
         "filters": {},
         "sections": [
             ("What you get with every kitten", [
                 "Each kitten leaves with a vet exam, age-appropriate vaccinations, deworming, a microchip, a starter food supply and a written health guarantee. Photos and videos are updated while the kitten is still with us, so you see the same personality that comes home to you.",
-                "Because one flat price band covers every kitten, color and coat length never turn into a bidding war. The rarest-looking kitten and the sweetest lap-sitter are both within {price_range}.",
+                "We introduce each kitten as an individual, with current photos and notes about what we have observed. Color and coat are part of the story, but temperament and wellbeing deserve just as much attention.",
             ]),
             ("How reserving works", [
                 "Choose a kitten, send a reservation request, and we reply within one business day. A deposit holds your kitten while we finish paperwork, schedule the vet check and arrange pickup or delivery. You are welcome to ask for a live video visit before you commit.",
             ]),
         ],
         "faqs": [
-            ("How much are your Munchkin kittens?", "Our kittens are priced between $800 and $1,000. The exact price is shown on every kitten's page, and it includes the vet exam, first vaccinations, microchip and health guarantee."),
+            ("What care information comes with a kitten?", "Each profile shares confirmed details, and we provide veterinary records, age-appropriate care information and the written adoption terms before a family makes a decision."),
             ("Are your kittens raised in a home?", "Yes. Our kittens are raised underfoot in a living space, not in a separate kennel, so they are used to voices, vacuum cleaners, visitors and gentle handling before they go home."),
             ("Can I see my kitten before I reserve?", "Yes. Ask for a live video call or extra photos and videos of the kitten you are considering."),
         ],
         "related": ["affordable-munchkin-kittens", "munchkin-kittens-near-me", "longhair-munchkin-kittens"],
     },
     "munchkin-kittens-near-me": {
-        "nav_label": "Munchkin kittens near me",
-        "meta_title": "Munchkin Kittens Near Me | Pickup & Delivery | American Munchkin House",
-        "meta_description": "Looking for Munchkin kittens near you? American Munchkin House offers pickup by appointment and safe delivery across the US. See available kittens today.",
-        "meta_keywords": "munchkin kittens near me, munchkin cat breeder near me, munchkin kittens local, munchkin kittens delivery",
-        "h1": "Munchkin kittens near me",
-        "intro": "You do not have to live down the road to bring home a kitten from American Munchkin House. We offer pickup by appointment and carefully arranged delivery to families across the United States.",
+        "nav_label": "Pickup and delivery",
+        "meta_title": "Munchkin Kitten Pickup & Delivery | American Munchkin House",
+        "meta_description": "Learn how scheduled visits and carefully arranged kitten delivery fit into a thoughtful adoption.",
+        "meta_keywords": "munchkin kitten pickup, munchkin kitten delivery, visiting a kitten, safe kitten transport",
+        "h1": "Thoughtful pickup and delivery",
+        "intro": "Meeting your kitten is part of the adoption journey. Visits are arranged by appointment, and we discuss suitable travel options with each family before a reservation is confirmed.",
         "filters": {},
         "sections": [
-            ("Local pickup, by appointment", [
-                "If you are within driving distance, we invite you to meet your kitten in person. Visits are scheduled one family at a time so the kittens stay calm and our home stays healthy. Tell us where you are in your reservation request and we will confirm the easiest option.",
+            ("Visits, planned around the kittens", [
+                "Families may request an in-person visit by appointment. We schedule one family at a time so the kittens can stay comfortable, and we are happy to answer questions during your visit.",
             ]),
-            ("Delivery when you are farther away", [
-                "For families outside driving range we coordinate ground transport or an in-cabin flight nanny, depending on distance and the kitten's age. Every kitten travels only after a vet clears it, and you receive updates from pickup to your front door. Read the full details on our delivery page.",
+            ("Careful travel planning", [
+                "When a visit is not practical, ask us about the delivery options currently available. We confirm the plan, timing and costs in writing, and a kitten travels only when its age and veterinarian's advice allow it.",
             ]),
-            ("How to judge any breeder near you", [
-                "Ask to see the kitten's living space and parents (in person or on video), ask for written vaccination and deworming records, and expect clear answers about Munchkin health. A breeder who rushes you or refuses video visits is a warning sign, wherever they are.",
+            ("Questions worth asking", [
+                "Ask to see the kitten's living space and parents in person or on video, request vaccination and deworming records, and expect clear answers about Munchkin health. A responsible breeder will give you time to make an informed decision.",
             ]),
         ],
         "faqs": [
             ("Do you ship Munchkin kittens?", "Kittens never travel in cargo. We arrange ground transport or an in-cabin flight nanny, and each kitten is cleared by a vet before travel."),
-            ("Can I pick up my kitten in person?", "Yes. Pickup is by appointment. Mention your location when you reserve and we will confirm availability and timing."),
+            ("Can I meet my kitten before reserving?", "Yes. Ask about an in-person visit or a live video introduction before making a decision."),
             ("What age do kittens go home?", "Kittens are ready for their new homes at 12 weeks or older, after their first vaccinations and a vet check."),
         ],
         "related": ["munchkin-kittens-for-sale", "affordable-munchkin-kittens"],
     },
     "affordable-munchkin-kittens": {
-        "nav_label": "Affordable Munchkin kittens",
-        "meta_title": "Affordable Munchkin Kittens | Fair, Flat $800-$1,000 Pricing",
-        "meta_description": "Affordable Munchkin kittens without cutting corners. Every kitten is $800 to $1,000 and includes vet care, vaccinations, microchip and a health guarantee.",
-        "meta_keywords": "affordable munchkin kittens, cheap munchkin kittens, munchkin kitten price, how much is a munchkin cat, munchkin kittens under 1000",
-        "h1": "Affordable Munchkin kittens, priced fairly",
-        "intro": "Munchkin kittens are often listed for several times what ours cost. We keep every kitten between {price_range} because healthy, well-raised kittens should be within reach of ordinary families.",
-        "filters": {"ordering": "price"},
+        "nav_label": "Preparing to adopt",
+        "meta_title": "Preparing to Welcome a Munchkin Kitten | American Munchkin House",
+        "meta_description": "A practical guide to kitten health records, everyday care and the questions to ask before adopting.",
+        "meta_keywords": "preparing for a munchkin kitten, kitten care, questions for a kitten breeder, munchkin adoption",
+        "h1": "A thoughtful start for a new companion",
+        "intro": "A good adoption begins with time, clear information and a genuine connection. Learn what to ask, what records to review and how to prepare your home for a Munchkin kitten.",
+        "filters": {},
         "sections": [
-            ("Affordable should not mean cut corners", [
-                "A very low price from an unknown seller usually means skipped vet care, no vaccinations or no real health records. Our price band is lower than many catteries, but the essentials are never optional: vet exam, vaccinations, deworming, microchip and a written guarantee are included for every kitten.",
+            ("Care comes first", [
+                "Ask about veterinary examinations, age-appropriate vaccinations, deworming, microchip information and the written health terms. These details matter more than a quick decision or a polished listing.",
             ]),
-            ("What your $800 to $1,000 covers", [
-                "Your price covers the kitten, the first round of veterinary care, microchip registration support, a starter kit of food and a familiar blanket, and written care instructions. The only extra cost you may face is optional delivery, which we quote before you commit.",
+            ("What a kitten brings home", [
+                "Before adoption, we review the kitten's records, care routine and written agreement with you. Ask us what food the kitten knows, which routines are already familiar and what support is available after the transition.",
             ]),
-            ("The real cost of a Munchkin", [
-                "Plan for a lifetime of ordinary cat costs: quality food, litter, annual vet visits, and spay or neuter surgery. Budgeting about the same as for any cat keeps the adoption price from being the only number you think about.",
+            ("Plan for the years ahead", [
+                "Think about daily play, grooming, litter, veterinary visits and the home adjustments that may make movement easier. A Munchkin is a long-term companion, and preparation should include its ongoing wellbeing.",
             ]),
         ],
         "faqs": [
-            ("Why are your Munchkin kittens cheaper than some breeders?", "We keep litters small, price every kitten inside one transparent band and do not charge more for color or coat. Savings never come from skipping vet care."),
-            ("Is the deposit part of the price?", "Yes. Your deposit is credited toward the kitten's total price."),
-            ("Are there extra fees after I reserve?", "No hidden fees. The only optional extra is delivery, which is quoted up front."),
+            ("What should I ask before reserving?", "Ask about the kitten's health records, observed temperament, daily routine, written adoption terms and the support available after bringing them home."),
+            ("How can I prepare my home?", "Set up a quiet resting space, accessible food and water, a low-sided litter tray and stable steps or ramps to favorite places."),
+            ("Can I take time before deciding?", "Yes. Review the kitten's information, ask questions and arrange a video introduction or visit before making a commitment."),
         ],
         "related": ["munchkin-kittens-for-sale", "munchkin-kittens-near-me"],
     },
     "longhair-munchkin-kittens": {
         "nav_label": "Longhair Munchkin kittens",
         "meta_title": "Longhair Munchkin Kittens for Sale | American Munchkin House",
-        "meta_description": "Fluffy longhair Munchkin kittens for sale at $800 to $1,000. Silky coats, short legs and sweet temperaments, raised in our home and vet-checked.",
+        "meta_description": "Meet fluffy, home-raised longhair Munchkin kittens and learn about their coats, temperaments and everyday grooming.",
         "meta_keywords": "longhair munchkin kittens, long hair munchkin kitten, fluffy munchkin kitten for sale, long haired munchkin cat",
         "h1": "Longhair Munchkin kittens",
         "intro": "Short legs and a silky, flowing coat make longhair Munchkins some of the most photographed kittens we raise. Their plumed tails and soft ruffs fill out over the first year.",
@@ -105,7 +104,7 @@ LANDING_PAGES = {
         ],
         "faqs": [
             ("Do longhair Munchkins shed more?", "They shed about as much as other medium-coated cats, but the hair is more visible. Regular brushing keeps it manageable."),
-            ("Are longhair kittens more expensive?", "No. All our kittens, longhair or shorthair, are priced between $800 and $1,000."),
+            ("How often should I brush a longhair Munchkin?", "Brush several times a week and more often during seasonal shedding, paying attention to the belly, legs and areas where mats can form."),
             ("Do longhair Munchkins get matted easily?", "Matting is easy to prevent with regular brushing, especially around the armpits, belly and behind the ears."),
         ],
         "related": ["shorthair-munchkin-kittens", "calico-munchkin-kittens", "munchkin-kittens-for-sale"],
@@ -113,7 +112,7 @@ LANDING_PAGES = {
     "shorthair-munchkin-kittens": {
         "nav_label": "Shorthair Munchkin kittens",
         "meta_title": "Shorthair Munchkin Kittens for Sale | Low-Maintenance Coats",
-        "meta_description": "Sleek shorthair Munchkin kittens for sale at $800 to $1,000. Easy-care coats, playful short-legged personalities, vet-checked and home-raised.",
+        "meta_description": "Meet sleek, home-raised shorthair Munchkin kittens and learn about their coats, temperaments and everyday care.",
         "meta_keywords": "shorthair munchkin kittens, short hair munchkin kitten, short haired munchkin cat for sale, easy care munchkin kitten",
         "h1": "Shorthair Munchkin kittens",
         "intro": "Shorthair Munchkins give you all the short-legged charm with a coat that practically cares for itself. They are a good fit for busy households and first-time cat owners.",
@@ -136,7 +135,7 @@ LANDING_PAGES = {
     "calico-munchkin-kittens": {
         "nav_label": "Calico Munchkin kittens",
         "meta_title": "Calico Munchkin Kittens for Sale | American Munchkin House",
-        "meta_description": "Calico Munchkin kittens for sale at $800 to $1,000. Patchwork coats in white, orange and black, short legs, and big personalities. Browse available calicos.",
+        "meta_description": "Explore calico Munchkin kittens, their distinctive coat patterns and the individual personalities behind each profile.",
         "meta_keywords": "calico munchkin kitten, calico munchkin kittens for sale, tricolor munchkin cat, calico short leg cat",
         "h1": "Calico Munchkin kittens",
         "intro": "A calico Munchkin is a patchwork of white, orange and black on a body built low to the ground. No two coats are ever the same, which makes every kitten truly one of a kind.",
@@ -152,14 +151,14 @@ LANDING_PAGES = {
         "faqs": [
             ("Are calico Munchkin kittens rare?", "True calico patterns appear in only some litters, so availability changes often. Join the waitlist if none are currently listed."),
             ("Are all calico kittens female?", "Almost all. The calico pattern requires two X chromosomes, so calico kittens are nearly always female."),
-            ("Do calicos cost more?", "Not with us. Every kitten, calico or not, is priced between $800 and $1,000."),
+            ("Does coat pattern determine personality?", "No. Coat color does not determine temperament; each kitten's observed personality is the better guide."),
         ],
         "related": ["tabby-munchkin-kittens", "female-munchkin-kittens", "longhair-munchkin-kittens"],
     },
     "tabby-munchkin-kittens": {
         "nav_label": "Tabby Munchkin kittens",
         "meta_title": "Tabby Munchkin Kittens for Sale | Brown, Silver & Red Tabbies",
-        "meta_description": "Tabby Munchkin kittens for sale at $800 to $1,000. Classic and mackerel stripes in brown, silver and red with short legs and playful personalities.",
+        "meta_description": "Explore tabby Munchkin kittens, their classic and mackerel patterns, and the personalities described in each profile.",
         "meta_keywords": "tabby munchkin kitten, tabby munchkin kittens for sale, brown tabby munchkin, silver tabby munchkin, orange tabby munchkin",
         "h1": "Tabby Munchkin kittens",
         "intro": "Tabby is the most common cat pattern in the world, and on a Munchkin it looks irresistible. Expect the signature M on the forehead, striped legs and a ringed tail.",
@@ -175,14 +174,14 @@ LANDING_PAGES = {
         "faqs": [
             ("Do tabby Munchkins have different temperaments?", "Pattern does not decide temperament. Each kitten's page describes its actual personality."),
             ("What does the M on a tabby's forehead mean?", "It is a natural marking shared by all tabby cats, with many myths but no special meaning."),
-            ("Are tabby Munchkins more affordable?", "All kittens from American Munchkin House are priced between $800 and $1,000 regardless of pattern."),
+            ("Does a tabby pattern affect temperament?", "No. Pattern does not decide temperament. Each kitten's profile describes its observed personality."),
         ],
         "related": ["calico-munchkin-kittens", "shorthair-munchkin-kittens", "male-munchkin-kittens"],
     },
     "black-munchkin-kittens": {
         "nav_label": "Black Munchkin kittens",
         "meta_title": "Black Munchkin Kittens for Sale | American Munchkin House",
-        "meta_description": "Black Munchkin kittens for sale at $800 to $1,000. Glossy coats, golden eyes, short legs and loving temperaments. See available black kittens.",
+        "meta_description": "Meet black Munchkin kittens with glossy coats and individual profiles covering their appearance and temperament.",
         "meta_keywords": "black munchkin kitten, black munchkin kittens for sale, black short leg cat, solid black munchkin",
         "h1": "Black Munchkin kittens",
         "intro": "Glossy, inky and impossibly small-legged, black Munchkin kittens look like tiny panthers with a sweet side. Their golden or green eyes stand out against the dark coat.",
@@ -205,7 +204,7 @@ LANDING_PAGES = {
     "male-munchkin-kittens": {
         "nav_label": "Male Munchkin kittens",
         "meta_title": "Male Munchkin Kittens for Sale | American Munchkin House",
-        "meta_description": "Male Munchkin kittens for sale at $800 to $1,000. Affectionate, playful and vet-checked, with a written health guarantee and delivery options.",
+        "meta_description": "Meet male Munchkin kittens and learn about their individual temperaments, health information and care needs.",
         "meta_keywords": "male munchkin kitten, male munchkin kittens for sale, boy munchkin cat, male short leg kitten",
         "h1": "Male Munchkin kittens",
         "intro": "Male Munchkins are often bigger-hearted and a little goofier than their sisters. Many stay playful well into adulthood and love to follow their people from room to room.",
@@ -228,7 +227,7 @@ LANDING_PAGES = {
     "female-munchkin-kittens": {
         "nav_label": "Female Munchkin kittens",
         "meta_title": "Female Munchkin Kittens for Sale | American Munchkin House",
-        "meta_description": "Female Munchkin kittens for sale at $800 to $1,000. Sweet, spirited and home-raised, with vet checks, vaccinations and a written health guarantee.",
+        "meta_description": "Meet female Munchkin kittens and learn about their individual temperaments, health information and care needs.",
         "meta_keywords": "female munchkin kitten, female munchkin kittens for sale, girl munchkin cat, female short leg kitten",
         "h1": "Female Munchkin kittens",
         "intro": "Female Munchkin kittens are petite, quick and wonderfully expressive. If you love a calico or tortoiseshell coat, you will most often find it on a girl.",
@@ -251,7 +250,7 @@ LANDING_PAGES = {
     "super-short-leg-munchkin-kittens": {
         "nav_label": "Rug hugger Munchkin kittens",
         "meta_title": "Super Short Leg & Rug Hugger Munchkin Kittens | American Munchkin House",
-        "meta_description": "Super short leg ('rug hugger') Munchkin kittens for sale at $800 to $1,000. Learn what the term means, health considerations and how we raise them.",
+        "meta_description": "Learn what 'rug hugger' means, how Munchkin leg length varies and what health questions to discuss with a veterinarian.",
         "meta_keywords": "rug hugger munchkin, super short leg munchkin kitten, rug hugger kitten for sale, extra short leg cat",
         "h1": "Super short leg ('rug hugger') Munchkin kittens",
         "intro": "'Rug hugger' is the affectionate name for Munchkins with the shortest legs. They are adorable, but they also deserve extra thought from any responsible buyer.",
@@ -277,31 +276,23 @@ LANDING_PAGES = {
 }
 
 
-def price_range_text(min_price, max_price):
-    return f"${min_price:,} to ${max_price:,}"
-
-
-def get_page(slug, min_price=800, max_price=1000):
-    """Return a render-ready copy of a landing page with placeholders filled."""
+def get_page(slug):
+    """Return a render-ready copy of a landing page."""
     page = LANDING_PAGES.get(slug)
     if page is None:
         return None
-    pr = price_range_text(min_price, max_price)
-
-    def fill(text):
-        return text.replace("{price_range}", pr)
 
     return {
         "slug": slug,
         "nav_label": page["nav_label"],
-        "meta_title": fill(page["meta_title"]),
-        "meta_description": fill(page["meta_description"]),
+        "meta_title": page["meta_title"],
+        "meta_description": page["meta_description"],
         "meta_keywords": page["meta_keywords"],
         "h1": page["h1"],
-        "intro": fill(page["intro"]),
+        "intro": page["intro"],
         "filters": page["filters"],
-        "sections": [(h, [fill(p) for p in paras]) for h, paras in page["sections"]],
-        "faqs": [(q, fill(a)) for q, a in page["faqs"]],
+        "sections": page["sections"],
+        "faqs": page["faqs"],
         "related": [
             {"slug": s, "label": LANDING_PAGES[s]["nav_label"]}
             for s in page["related"]

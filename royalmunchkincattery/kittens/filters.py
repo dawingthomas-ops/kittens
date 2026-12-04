@@ -1,15 +1,12 @@
 import django_filters as filters
 from django.db.models import Q
 
-from .models import MAX_PRICE, MIN_PRICE, Kitten
+from .models import Kitten
 
 
 class KittenFilter(filters.FilterSet):
-    """Backs the public search UI and the DRF API. Every field maps 1:1 to a
-    control in templates/kittens/list.html."""
+    """Backs the public search UI and the DRF API."""
 
-    min_price = filters.NumberFilter(field_name="price", lookup_expr="gte", min_value=MIN_PRICE, max_value=MAX_PRICE)
-    max_price = filters.NumberFilter(field_name="price", lookup_expr="lte", min_value=MIN_PRICE, max_value=MAX_PRICE)
     gender = filters.ChoiceFilter(choices=Kitten.Gender.choices)
     coat_length = filters.ChoiceFilter(choices=Kitten.CoatLength.choices)
     leg_length = filters.ChoiceFilter(choices=Kitten.LegLength.choices)
@@ -20,13 +17,13 @@ class KittenFilter(filters.FilterSet):
     search = filters.CharFilter(method="filter_search")
     slugs = filters.CharFilter(method="filter_slugs")
     ordering = filters.OrderingFilter(
-        fields=(("price", "price"), ("created_at", "newest"), ("date_of_birth", "age")),
-        field_labels={"price": "Price", "created_at": "Newest", "date_of_birth": "Age"},
+        fields=(("created_at", "newest"), ("date_of_birth", "age")),
+        field_labels={"created_at": "Newest", "date_of_birth": "Age"},
     )
 
     class Meta:
         model = Kitten
-        fields = ["gender", "coat_length", "leg_length", "coat_color", "pattern", "status", "energy", "min_price", "max_price"]
+        fields = ["gender", "coat_length", "leg_length", "coat_color", "pattern", "status", "energy"]
 
     def filter_search(self, queryset, name, value):
         value = value.strip()[:80]

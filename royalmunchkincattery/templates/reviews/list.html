@@ -60,7 +60,7 @@
     <figure class="review-card reveal" style="margin:0">
       {% include "partials/stars.html" with rating=t.rating %}
       <blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote>
-      <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">{{ t.author_name|slice:":1" }}</span>{% endif %}<div><cite>{{ t.author_name }}</cite><small>{{ t.author_city_state }}{% if t.kitten %} &middot; adopted {{ t.kitten.name }}{% endif %}</small></div></footer></figcaption>
+      <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">{{ t.author_name|slice:":1" }}</span>{% endif %}<div><cite>{{ t.author_name }}</cite><small>{% if t.kitten %}Adopted {{ t.kitten.name }}{% endif %}</small></div></footer></figcaption>
     </figure>
     {% empty %}
     <p class="empty-state">No reviews have been published yet. If you have adopted from us, we would love to hear how your kitten is doing.</p>

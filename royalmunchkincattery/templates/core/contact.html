@@ -18,10 +18,8 @@
       <button class="btn btn-gold" type="submit" data-loading="Sending message...">Send message</button>
     </form>
   </div>
-  <aside class="aside-card"><h2>Prefer to reach out directly?</h2>
+  <aside class="aside-card"><h2>Prefer to write?</h2>
     <p><a href="mailto:{{ site_settings.contact_email }}" style="color:var(--gold-bright)">Email {{ site_settings.contact_email }}</a></p>
-    {% if CONTACT_PHONE %}<p><a href="tel:{{ CONTACT_PHONE_URI }}" style="color:var(--gold-bright)">Call {{ CONTACT_PHONE }} (Google Voice)</a></p><p><a href="sms:{{ CONTACT_PHONE_URI }}" style="color:var(--gold-bright)">Text us</a></p>{% endif %}
-    {% if WHATSAPP_NUMBER %}<p><a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright)">Message on WhatsApp</a></p>{% endif %}
-    <p style="margin:0">{{ SITE_LOCATION_SUMMARY }}.</p></aside>
+    <p style="margin:0">Send us a note and we will reply by email within one business day.</p></aside>
 </div></section>
 {% endblock %}

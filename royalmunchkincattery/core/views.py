@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.http import Http404
 from django.shortcuts import redirect, render
@@ -25,16 +24,19 @@ class HomeView(TemplateView):
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        ctx["featured_kittens"] = _open_kittens().filter(is_featured=True)[:6] or _open_kittens()[:6]
+        featured_kittens = list(_open_kittens().filter(is_featured=True)[:6])
+        if not featured_kittens:
+            featured_kittens = list(_open_kittens()[:6])
+        ctx["featured_kittens"] = featured_kittens
         ctx["testimonials"] = Testimonial.objects.filter(is_approved=True).select_related("kitten")[:6]
         ctx["recent_posts"] = Post.objects.filter(is_published=True)[:3]
         ctx["faqs"] = FAQS[:5]
         ctx["journey_steps"] = JOURNEY_STEPS
         ctx["available_count"] = _open_kittens().filter(status=Kitten.Status.AVAILABLE).count()
-        ctx["meta_title"] = "Munchkin Kittens for Sale | $800-$1,000 | American Munchkin House"
+        ctx["meta_title"] = "Meet Our Munchkin Cats | American Munchkin House"
         ctx["meta_description"] = (
-            "Browse Munchkin kittens priced from $800 to $1,000. View each kitten's photos, availability, "
-            "and confirmed care details."
+            "Get to know the Munchkin cat breed, meet our kittens through individual photos and care notes, "
+            "and learn what to consider before bringing one home."
         )
         return ctx
 
@@ -47,7 +49,7 @@ class AboutView(TemplateView):
         ctx["meta_title"] = "About American Munchkin House | Ethical Munchkin Breeder"
         ctx["meta_description"] = (
             "Meet the family behind American Munchkin House: small litters, home-raised Munchkin kittens, "
-            "honest health information and fair $800 to $1,000 pricing."
+            "thoughtful care and honest health information."
         )
         ctx["breadcrumbs"] = [("Home", "/"), ("About", "/about/")]
         return ctx
@@ -59,10 +61,9 @@ class FAQView(TemplateView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx["faqs"] = FAQS
-        ctx["meta_title"] = "Munchkin Cat FAQ | Size, Health, Price & Delivery"
+        ctx["meta_title"] = "Munchkin Cat FAQ | Health, Temperament, Care & Adoption"
         ctx["meta_description"] = (
-            "Answers to the questions we hear most about Munchkin kittens: price, size, health, "
-            "jumping, guarantees, reservations and delivery."
+            "Answers about Munchkin kitten health, size, temperament, care, adoption and delivery."
         )
         ctx["breadcrumbs"] = [("Home", "/"), ("FAQ", "/faq/")]
         return ctx
@@ -76,8 +77,7 @@ class DeliveryView(TemplateView):
         ctx["delivery_options"] = DELIVERY_OPTIONS
         ctx["meta_title"] = "Munchkin Kitten Delivery & Pickup | American Munchkin House"
         ctx["meta_description"] = (
-            "How Munchkin kitten pickup and delivery works: visits by appointment, ground delivery and "
-            "in-cabin flight nanny. Kittens never fly in cargo."
+            "How kitten visits and carefully arranged delivery work, including veterinary readiness and travel safety."
         )
         ctx["breadcrumbs"] = [("Home", "/"), ("Delivery", "/delivery/")]
         return ctx
@@ -180,7 +180,7 @@ class LandingPageView(TemplateView):
 
     def get_context_data(self, slug, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        page = get_page(slug, settings.KITTEN_MIN_PRICE, settings.KITTEN_MAX_PRICE)
+        page = get_page(slug)
         if page is None:
             raise Http404
         qs = _open_kittens()

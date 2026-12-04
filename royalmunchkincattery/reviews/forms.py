@@ -15,7 +15,7 @@ class TestimonialForm(HoneypotMixin, forms.ModelForm):
 
     class Meta:
         model = Testimonial
-        fields = ["kitten", "author_name", "author_city_state", "rating", "body", "photo"]
+        fields = ["kitten", "author_name", "rating", "body", "photo"]
         widgets = {
             "body": forms.Textarea(attrs={"rows": 5, "maxlength": 1200}),
             "photo": forms.ClearableFileInput(attrs={"accept": "image/*"}),

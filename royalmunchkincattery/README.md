@@ -1,6 +1,6 @@
 # American Munchkin House
 
-A production-ready Django 5.2 website for selling Munchkin kittens ($800 to $1,000), built on the same architecture and configuration as the findapomsky project: `config/` + `core`, `kittens` (was `puppies`), `reservations`, `reviews`, `dashboard`, `accounts`; python-decouple env config, WhiteNoise static files, optional AWS S3 media, SQLite by default (Postgres via `DB_*`), DRF API with throttling, SMTP notifications, and Render/Docker/Procfile deployment.
+A production-ready Django 5.2 website for introducing Munchkin kittens to prospective families, built on the same architecture and configuration as the findapomsky project: `config/` + `core`, `kittens` (was `puppies`), `reservations`, `reviews`, `dashboard`, `accounts`; python-decouple env config, WhiteNoise static files, optional AWS S3 media, SQLite by default (Postgres via `DB_*`), DRF API with throttling, SMTP notifications, and Render/Docker/Procfile deployment.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ Administrator dashboard: `/dashboard/` (active Django superuser accounts only). 
 ## Before you launch (please read)
 
 1. **Replace placeholder kittens.** `seed_demo_data` creates illustrated stand-ins. Run `python manage.py seed_demo_data --clear`, then add real kittens and photos in the dashboard.
-2. **Set your real business details** in Django admin > Site Settings (city/state, phone, WhatsApp, email, social links, announcement banner). City/state default to a placeholder; clear the city field to hide the address from schema markup.
+2. **Set your public contact details** in Django admin > Site Settings (email, social links, announcement banner). Only the email address is shown as a contact method on the public site.
 3. **Connect your domain.** Add `americanmunchkinhouse.com` and `www.americanmunchkinhouse.com` to the Render service and configure the DNS records shown by Render at your domain registrar. `render.yaml` and the default `SITE_DOMAIN` are set for `americanmunchkinhouse.com`; update `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` if you use another domain.
 4. **Review all policy copy** (health-guarantee length, deposit handling, delivery options, "starter kit", vaccination claims) in `core/content.py`, `core/landing_pages.py`, the templates, and the Privacy/Terms pages. They are sensible starting points, not legal advice. Have the contract, privacy policy and terms reviewed by a professional.
 5. **No fake reviews.** Customers submit their own reviews and confirm they reflect a real experience. Nothing appears publicly until a staff member with the `reviews.change_testimonial` permission (or a superuser) approves it; staff without that permission cannot moderate. Review text is read-only to moderators, and star-rating markup appears only when approved reviews exist. Fabricated reviews violate Google's guidelines and consumer-protection law.
@@ -32,20 +32,20 @@ Administrator dashboard: `/dashboard/` (active Django superuser accounts only). 
 **Features**
 - Kitten Match quiz (`/kitten-match/`): transparent weighted scoring, shareable result URLs, works without JS.
 - Favorites (`/favorites/`): heart any kitten; stored on the device only.
-- Instant filters with price slider capped to $800 to $1,000, sorting, pagination; the same view serves the page and the AJAX partial (one template, no duplicated markup).
+- Instant filters by kitten traits, sorting and pagination; the same view serves the page and the AJAX partial (one template, no duplicated markup).
 - Litters and "Meet the parents", full photo gallery with lightbox (keyboard + swipe), sticky mobile reserve bar, share button.
 - Three-step reservation form with delivery method and honeypot spam trap.
 - Real contact form and waitlist (with preferences), both saved to the database before any email is sent.
 - Care journal (`/journal/`) with Article schema, and a long-form breed guide.
 - Administrator dashboard: responsive overview, reservation pipeline with status changes, CSV export (formula-injection safe), inbox for contact messages and waitlist, full kitten CRUD with photo galleries, journal post create/edit/publish/delete, review moderation, and first-party analytics charts. All dashboard routes require an active superuser.
 
-**Price rule ($800 to $1,000)** is enforced in three places: model validators, a database `CHECK` constraint, and the filter UI/API.
+Individual kitten prices are validated by model validators and a database `CHECK` constraint; the public listings do not offer price-range filtering.
 
 **Animation and design** (all disabled under `prefers-reduced-motion`): animated SVG hero kitten whose eyes follow the cursor, crown drop, tail swish, blinking; heart burst; 3D card tilt with glare; arched photo frames; scroll progress bar; circular-reveal mobile menu; scroll-drawn timeline; animated accordions; step transitions; CSS view transitions between pages.
 
 **SEO**
 - Unique title, description and canonical on every page; faceted filter URLs are `noindex` and canonicalised to `/kittens/`.
-- JSON-LD: Organization, WebSite + SearchAction, PetStore, BreadcrumbList, Product + Offer (+ AggregateRating only with real reviews), FAQPage (generated from the same data as the visible FAQ), CollectionPage/ItemList/AggregateOffer, BlogPosting, Article.
+- JSON-LD: Organization, WebSite + SearchAction, PetStore, BreadcrumbList, Product + Offer (+ AggregateRating only with real reviews), FAQPage (generated from the same data as the visible FAQ), CollectionPage/ItemList, BlogPosting, Article.
 - 11 keyword landing pages, each with unique copy and its own FAQ (the original reused identical text), plus breed guide and journal for topical authority.
 - Image sitemap, robots.txt, web manifest, Open Graph/Twitter cards (generated 1200x630 share image), semantic headings, breadcrumbs, lazy images with dimensions, no render-blocking JS framework (Bootstrap was dropped; first-party CSS/JS only), gzip + hashed static assets.
 

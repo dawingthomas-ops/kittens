@@ -12,7 +12,6 @@ WEIGHTS = {
     "kids": 15,
     "pets": 15,
     "gender": 10,
-    "budget": 10,
 }
 
 
@@ -55,13 +54,6 @@ def score_kitten(kitten, answers):
             earned += WEIGHTS["gender"]
             reasons.append(f"{kitten.get_gender_display().lower()}, as you wanted")
 
-    budget = answers.get("budget")
-    if budget:
-        possible += WEIGHTS["budget"]
-        if kitten.price <= budget:
-            earned += WEIGHTS["budget"]
-            reasons.append("within your budget")
-
     percent = round(100 * earned / possible) if possible else 0
     return percent, reasons
 
@@ -71,5 +63,5 @@ def best_matches(queryset, answers, limit=3):
     for kitten in queryset:
         percent, reasons = score_kitten(kitten, answers)
         scored.append((percent, kitten, reasons))
-    scored.sort(key=lambda t: (-t[0], t[1].price, t[1].name))
+    scored.sort(key=lambda t: (-t[0], t[1].name))
     return [{"percent": p, "kitten": k, "reasons": r} for p, k, r in scored[:limit]]

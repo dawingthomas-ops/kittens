@@ -9,7 +9,7 @@ class TestimonialPublicSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Testimonial
-        fields = ["id", "author_name", "author_city_state", "rating", "body", "photo", "submitted_at"]
+        fields = ["id", "author_name", "rating", "body", "photo", "submitted_at"]
 
 
 class TestimonialCreateSerializer(serializers.ModelSerializer):
@@ -19,7 +19,7 @@ class TestimonialCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Testimonial
-        fields = ["id", "kitten_slug", "author_name", "author_city_state", "rating", "body", "photo"]
+        fields = ["id", "kitten_slug", "author_name", "rating", "body", "photo"]
         read_only_fields = ["id"]
 
     def create(self, validated_data):

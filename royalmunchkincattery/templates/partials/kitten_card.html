@@ -1,5 +1,4 @@
-{% load humanize %}
-<article class="kitten-card" data-tilt>
+<article class="kitten-card">
   <div class="kc-photo">
     <a class="kc-link" href="{{ kitten.get_absolute_url }}" aria-label="{{ kitten.name }}, {{ kitten.listing_title }}">
       {% if kitten.cover_photo %}<img src="{{ kitten.cover_photo.url }}" alt="{{ kitten.alt_text }}" width="640" height="800" loading="lazy" decoding="async">{% endif %}
@@ -13,7 +12,6 @@
   <div class="kc-body">
     <div class="kc-top">
       <h3><a href="{{ kitten.get_absolute_url }}">{{ kitten.name }}</a></h3>
-      <span class="kc-price">${{ kitten.price|floatformat:0|intcomma }}</span>
     </div>
     <p class="kc-look">{{ kitten.look }} {{ kitten.get_coat_length_display|lower }} &middot; {% if kitten.gender == "unconfirmed" %}sex to be confirmed{% else %}{{ kitten.get_gender_display|lower }}{% endif %}</p>
     <p class="kc-headline">{{ kitten.headline }}</p>
@@ -22,5 +20,6 @@
       <li>{{ kitten.age_label }}</li>
       <li class="chip-ready{% if kitten.is_ready %} is-ready{% endif %}">{{ kitten.readiness_label }}</li>
     </ul>
+    <span class="kc-details-link">Meet {{ kitten.name }} <span aria-hidden="true">&rarr;</span></span>
   </div>
 </article>

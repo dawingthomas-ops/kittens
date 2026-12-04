@@ -12,13 +12,12 @@ class ReservationForm(HoneypotMixin, forms.ModelForm):
     class Meta:
         model = Reservation
         fields = [
-            "full_name", "email", "phone", "contact_preference", "message_channel", "shipping_city",
-            "shipping_state", "delivery_method", "has_other_pets", "message",
+            "full_name", "email", "phone", "contact_preference", "shipping_city", "shipping_state",
+            "delivery_method", "has_other_pets", "message",
         ]
         widgets = {
             "message": forms.Textarea(attrs={"rows": 4, "maxlength": 1000}),
             "contact_preference": forms.RadioSelect,
-            "message_channel": forms.RadioSelect,
             "delivery_method": forms.RadioSelect,
         }
 

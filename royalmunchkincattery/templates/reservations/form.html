@@ -7,7 +7,7 @@
 <section class="section-tight"><div class="container reserve-layout">
   <div>
     <h1 style="font-size:clamp(2.1rem,1.4rem + 3vw,3.4rem)">Reserve {{ kitten.name }}</h1>
-    <p class="lede">Three short steps. No payment is taken here. Choose email or Google Voice text to send your kitten request; we reply within one business day.</p>
+    <p class="lede">Three short steps. No payment is taken here. We’ll review your kitten request and reply by email within one business day.</p>
     <div class="steps-bar" hidden aria-hidden="true"><i></i><i></i><i></i></div>
     <form id="reserve-form" class="card" method="post" novalidate data-loading="Sending request..." action="{% url 'reservations:create' kitten.slug %}">
       {% csrf_token %}
@@ -32,7 +32,7 @@
 
       <div class="step-pane">
         <h2 style="font-size:1.5rem">Anything we should know?</h2>
-        <div class="field-group"><span class="field-label">{{ form.message_channel.label }}</span><div class="choice-row">{% for radio in form.message_channel %}<label>{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}</div><p class="help-text">We’ll save your request, then offer a message addressed to us with your chosen kitten and reservation details filled in. Review it and tap Send in your email or text app.</p>{{ form.message_channel.errors }}</div>
+        <p class="help-text">We’ll save your request and email you a confirmation with the next steps.</p>
         <div class="field-group"><label class="checkbox-line">{{ form.has_other_pets }} I have other pets at home</label></div>
         <div class="field-group"><label for="id_message">Message <span class="muted">(optional)</span></label>{{ form.message }}{{ form.message.errors }}<p class="help-text">Tell us about your home, or ask for a video visit.</p></div>
         <p class="help-text">By sending this you agree to our <a href="{% url 'core:privacy' %}">privacy policy</a>.</p>

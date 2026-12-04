@@ -1,6 +1,4 @@
-{% if site_settings.announcement %}
-<div class="announce" role="note"><div class="container">{{ site_settings.announcement }} <a href="{% url 'core:waitlist' %}">Join the waitlist</a></div></div>
-{% endif %}
+<div class="announce" role="note"><div class="container">Every kitten has a story worth taking time to know. <a href="{% url 'kittens:list' %}">Meet the kittens</a></div></div>
 <header class="site-header" id="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="{% url 'core:home' %}" aria-label="{{ SITE_NAME }} home">

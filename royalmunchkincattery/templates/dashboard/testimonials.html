@@ -4,7 +4,7 @@
 <h1>Reviews <span class="muted" style="font-size:1rem;font-weight:500">{{ pending_count }} pending, {{ approved_count }} approved</span></h1>
 <div class="table-wrap"><table class="t"><thead><tr><th>Author</th><th>Rating</th><th>Review</th><th>Status</th><th></th></tr></thead><tbody>
 {% for t in testimonials %}<tr>
-  <td><b>{{ t.author_name }}</b><br><span class="muted">{{ t.author_city_state }}{% if t.kitten %} / {{ t.kitten.name }}{% endif %}</span></td>
+  <td><b>{{ t.author_name }}</b><br><span class="muted">{% if t.kitten %}{{ t.kitten.name }}{% endif %}</span></td>
   <td>{{ t.rating }}/5</td><td style="max-width:420px">{{ t.body|truncatechars:220 }}</td>
   <td><span class="pill {% if t.is_approved %}ok{% else %}warn{% endif %}">{% if t.is_approved %}Approved{% else %}Pending{% endif %}</span></td>
   <td class="row">

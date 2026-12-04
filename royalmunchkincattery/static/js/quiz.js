@@ -23,8 +23,5 @@
   form.addEventListener("change", function (e) {
     if (e.target.type === "radio" && i < panes.length - 1) setTimeout(function () { i++; render(1); }, 260);
   });
-  var budget = form.querySelector("#q-budget"), out = form.querySelector("#q-budget-out");
-  function paint() { var pct = ((+budget.value - +budget.min) / (+budget.max - +budget.min)) * 100; budget.style.setProperty("--fill", pct + "%"); out.textContent = "$" + (+budget.value).toLocaleString(); }
-  if (budget) { budget.addEventListener("input", paint); paint(); }
   render(1);
 })();

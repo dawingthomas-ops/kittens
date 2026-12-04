@@ -9,7 +9,6 @@
     {% csrf_token %}
     <div class="hp-field" aria-hidden="true"><label for="id_website">Website</label>{{ form.website }}</div>
     <div class="field-group"><label for="id_author_name">Your name</label>{{ form.author_name }}{{ form.author_name.errors }}</div>
-    <div class="field-group"><label for="id_author_city_state">City and state</label>{{ form.author_city_state }}{{ form.author_city_state.errors }}</div>
     <div class="field-group"><label for="id_kitten">Which kitten did you adopt?</label>{{ form.kitten }}{{ form.kitten.errors }}</div>
     <div class="field-group"><label for="id_rating">Rating</label>{{ form.rating }}{{ form.rating.errors }}</div>
     <div class="field-group"><label for="id_body">Your review</label>{{ form.body }}<small class="muted">Share what stood out about your experience. Please use your own words.</small>{{ form.body.errors }}</div>

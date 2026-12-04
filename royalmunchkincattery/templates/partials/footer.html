@@ -1,10 +1,10 @@
-{% load humanize %}<footer class="site-footer">
+<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand brand-light" href="{% url 'core:home' %}">{% include "partials/logo.html" %}<span class="brand-text"><b>American Munchkin House</b></span></a>
-      <p>{{ site_settings.tagline }}. Browse individual kitten profiles and clear pricing between ${{ MIN_PRICE }} and ${{ MAX_PRICE|intcomma }}.</p>
+      <p>{{ site_settings.tagline }}. Get to know the breed, explore individual kitten profiles, and ask us anything before you decide.</p>
       <ul class="footer-badges">
-        <li>Individual profiles</li><li>Current photos</li><li>Clear pricing</li>
+        <li>Individual profiles</li><li>Current photos</li><li>Care information</li>
       </ul>
       <div class="social-links">
         {% if site_settings.instagram_url %}<a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener noreferrer me">Instagram</a>{% endif %}
@@ -37,13 +37,9 @@
       </ul>
     </div>
     <div>
-      <h2 class="footer-h">Reach us</h2>
+      <h2 class="footer-h">Get in touch</h2>
       <address>
         <a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a>
-        {% if CONTACT_PHONE %}<br><a href="tel:{{ CONTACT_PHONE_URI }}">Call us: {{ CONTACT_PHONE }} (Google Voice)</a><br><a href="sms:{{ CONTACT_PHONE_URI }}">Text us</a>{% endif %}
-        {% if WHATSAPP_NUMBER %}<br><a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>{% endif %}
-        {% if site_settings.city %}<br><span>Based in {{ site_settings.city }}{% if site_settings.state %}, {{ site_settings.state }}{% endif %}</span>{% endif %}
-        <br><span>{{ SITE_LOCATION_SUMMARY }}</span>
       </address>
       <div class="footer-admin">
         <h2 class="footer-h footer-h-2">Admin</h2>

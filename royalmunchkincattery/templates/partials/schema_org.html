@@ -10,8 +10,7 @@
       "url": "{{ SITE_URL }}/",
       "logo": "{{ SITE_URL }}{% static 'img/icon-512.png' %}",
       "image": "{{ SITE_URL }}{% static 'img/og-default.png' %}",
-      "email": "{{ site_settings.contact_email }}"{% if CONTACT_PHONE %},
-      "telephone": "{{ CONTACT_PHONE }}"{% endif %}{% if site_settings.same_as %},
+      "email": "{{ site_settings.contact_email }}"{% if site_settings.same_as %},
       "sameAs": [{% for u in site_settings.same_as %}"{{ u|escapejs }}"{% if not forloop.last %}, {% endif %}{% endfor %}]{% endif %}
     },
     {
@@ -33,15 +32,7 @@
       "description": "{{ SITE_DEFAULT_DESCRIPTION|escapejs }}",
       "url": "{{ SITE_URL }}/",
       "image": "{{ SITE_URL }}{% static 'img/og-default.png' %}",
-      "priceRange": "${{ MIN_PRICE }}-${{ MAX_PRICE }}",
-      "areaServed": {"@type": "Country", "name": "United States"}{% if CONTACT_PHONE %},
-      "telephone": "{{ CONTACT_PHONE }}"{% endif %}{% if site_settings.city %},
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "{{ site_settings.city|escapejs }}",
-        "addressRegion": "{{ site_settings.state|escapejs }}",
-        "addressCountry": "US"
-      }{% endif %}
+      "email": "{{ site_settings.contact_email }}"
     }
   ]
 }

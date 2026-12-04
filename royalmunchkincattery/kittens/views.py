@@ -1,6 +1,3 @@
-from decimal import Decimal, InvalidOperation
-
-from django.conf import settings
 from django.db.models import F
 from django.shortcuts import render
 from django.views import View
@@ -42,10 +39,9 @@ class KittenListView(ListView):
         ctx["querystring"] = params.urlencode()
         ctx["has_filters"] = any(v for k, v in params.items() if k != "ordering")
         ctx["total_count"] = self.filter.qs.count()
-        ctx["meta_title"] = "Available Munchkin Kittens | $800-$1,000 | American Munchkin House"
+        ctx["meta_title"] = "Available Munchkin Kittens | American Munchkin House"
         ctx["meta_description"] = (
-            "Browse available Munchkin kittens priced from $800 to $1,000. View each kitten's photos, "
-            "availability, and confirmed care details."
+            "Browse individual Munchkin kitten profiles with current photos, availability and confirmed care details."
         )
         # Faceted URLs (?gender=...) are canonicalised to /kittens/ in the template
         # and marked noindex so filter combinations never compete with real pages.
@@ -104,7 +100,7 @@ class KittenDetailView(DetailView):
         ctx["meta_title"] = f"{kitten.name}, {kitten.listing_title} | American Munchkin House"
         ctx["meta_description"] = (
             f"Meet {kitten.name}, a {kitten.look.lower()} {kitten.get_coat_length_display().lower()} Munchkin kitten, "
-            f"priced at ${kitten.price:,.0f}. View photos, availability, and confirmed details."
+            "with current photos, availability and confirmed care details."
         )
         ctx["meta_keywords"] = (
             f"{kitten.look.lower()} munchkin kitten, munchkin kitten for sale, "
@@ -125,18 +121,12 @@ class KittenMatchView(View):
         answers = None
         matches = []
         if request.GET.get("go"):
-            try:
-                budget = Decimal(request.GET.get("budget", settings.KITTEN_MAX_PRICE))
-            except (InvalidOperation, ValueError):
-                budget = Decimal(settings.KITTEN_MAX_PRICE)
-            budget = min(max(budget, Decimal(settings.KITTEN_MIN_PRICE)), Decimal(settings.KITTEN_MAX_PRICE))
             answers = {
                 "coat": request.GET.get("coat", ""),
                 "energy": request.GET.get("energy", ""),
                 "kids": request.GET.get("kids", ""),
                 "pets": request.GET.get("pets", ""),
                 "gender": request.GET.get("gender", ""),
-                "budget": budget,
             }
             pool = Kitten.objects.filter(status__in=[Kitten.Status.AVAILABLE, Kitten.Status.COMING_SOON])
             matches = best_matches(pool, answers)
@@ -145,7 +135,7 @@ class KittenMatchView(View):
             "matches": matches,
             "searched": answers is not None,
             "meta_title": "Kitten Match Quiz | Find Your Munchkin Kitten | American Munchkin House",
-            "meta_description": "Answer six quick questions and we will match you with the Munchkin kitten whose personality, coat and price fit your home.",
+            "meta_description":             "Answer a few questions and we will match you with the Munchkin kitten whose personality, coat and household fit yours.",
             "breadcrumbs": [("Home", "/"), ("Kitten match", "/kitten-match/")],
         })
 

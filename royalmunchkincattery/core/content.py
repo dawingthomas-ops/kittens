@@ -4,8 +4,8 @@ delivery options) is a sensible starting point: edit it to match exactly how
 your cattery operates before launch."""
 
 FAQS = [
-    ("How much do your Munchkin kittens cost?",
-     "Every kitten is priced between $800 and $1,000. The exact price is on the kitten's page and covers the vet exam, vaccinations, deworming, microchip and written health guarantee."),
+    ("What information comes with each kitten?",
+     "We share confirmed health and care details, veterinary records, age-appropriate care information and the written adoption terms before a family makes a decision."),
     ("How big do Munchkin cats get?",
      "Adult Munchkins are small to medium cats. Most females weigh around 5 to 7 pounds and most males around 6 to 9 pounds. Their short legs make them look smaller than their weight suggests."),
     ("Can Munchkin cats run and jump?",
@@ -32,16 +32,15 @@ FAQS = [
 
 DELIVERY_OPTIONS = [
     ("Pickup by appointment",
-     "Meet your kitten in our home, ask questions and take your new family member home. Visits are scheduled one family at a time so the kittens stay calm."),
+     "Meet your kitten, ask questions and see where they are growing up. Visits are scheduled one family at a time so the kittens stay comfortable."),
     ("Ground delivery",
-     "For families within a day's drive, a trusted driver or one of our team brings your kitten to you. You receive updates and photos along the way."),
+     "When an in-person visit is not practical, ask us about the delivery options currently available. We confirm arrangements and updates before travel."),
     ("In-cabin flight nanny",
-     "For longer distances, a flight nanny carries your kitten in the cabin of the plane, never in cargo, and hands the kitten to you at the airport or your door."),
+     "If air travel is appropriate, a flight nanny carries the kitten in the cabin rather than cargo. Travel is planned around the kitten's age and veterinary advice."),
 ]
 
 JOURNEY_STEPS = [
     ("Pick your kitten", "Browse by coat, color and personality, or take the 2-minute match quiz."),
-    ("Meet on video", "Ask for a live call or extra videos. Seeing your kitten move and play is the best introduction."),
     ("Reserve with a deposit", "We send paperwork and the guarantee. A deposit holds your kitten while the vet check is finished."),
     ("Bring them home", "Pick up in person or arrange safe delivery. Your kitten arrives with records, food and a familiar blanket."),
 ]

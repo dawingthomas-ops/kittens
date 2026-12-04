@@ -57,7 +57,7 @@
       <div class="cta-stack">
         <a class="btn btn-gold btn-block" data-primary-cta href="{% url 'reservations:create' kitten.slug %}">Reserve {{ kitten.name }}</a>
         <button class="btn btn-ghost btn-block" type="button" data-fav="{{ kitten.slug }}" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.7 4.5 7 4.5c2 0 3.7 1.1 5 3 1.3-1.9 3-3 5-3 3.3 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>Save</button>
-        {% if WHATSAPP_NUMBER %}<a class="btn btn-ghost btn-block" target="_blank" rel="noopener noreferrer" href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%2C%20I%27m%20interested%20in%20{{ kitten.name|urlencode }}%2C%20the%20{{ kitten.look|urlencode }}%20Munchkin%20kitten.%20Is%20{{ kitten.name|urlencode }}%20still%20available%3F">WhatsApp us</a>{% else %}<a class="btn btn-ghost btn-block" href="{% url 'core:contact' %}">Ask a question</a>{% endif %}
+        <a class="btn btn-ghost btn-block" href="{% url 'core:contact' %}">Ask a question</a>
       </div>
       <p class="help-text">No payment is taken online. {% if not kitten.go_home_date %}Go-home timing is still being confirmed. {% endif %}{% if not kitten.care_info_confirmed %}Health and care details are still being confirmed. {% endif %}We reply within one business day with current details and next steps.</p>
       {% else %}

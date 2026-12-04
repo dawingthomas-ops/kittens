@@ -4,7 +4,7 @@
 <section class="section-tight">
   <div class="container narrow center">
     <h1 style="font-size:clamp(2.2rem,1.4rem + 3.4vw,3.8rem)">Find your Munchkin match</h1>
-    <p class="lede">Six questions about your home. We score every available kitten on the answers you give, and show you exactly why each one fits.</p>
+    <p class="lede">Five questions about your home. We score every available kitten on the answers you give, and show you exactly why each one fits.</p>
   </div>
 </section>
 {% if searched %}
@@ -24,13 +24,13 @@
     {% empty %}
     <p class="empty-state">No kittens are open right now. <a href="{% url 'core:waitlist' %}">Join the waitlist</a> and tell us what you are looking for.</p>
     {% endfor %}
-    <p class="muted" style="margin-top:1.4rem">Want to change an answer? Retake the quiz below. Scores are simple points: coat 20, personality 30, kids 15, pets 15, gender 10, budget 10.</p>
+    <p class="muted" style="margin-top:1.4rem">Want to change an answer? Retake the quiz below. Matches are based on coat, personality, household and gender preferences.</p>
   </div>
 </section>
 {% endif %}
 <section class="section" {% if searched %}id="retake"{% endif %}>
   <div class="container narrow">
-    <div class="steps-bar" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="steps-bar" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <form id="quiz-form" class="quiz" method="get" action="{% url 'kittens:match' %}">
       <input type="hidden" name="go" value="1">
       <div class="quiz-q"><fieldset><legend>What coat do you picture?</legend><div class="big-choices">
@@ -51,9 +51,6 @@
         <label class="big-choice"><input type="radio" name="gender" value="female"><span><b>Girl</b><small>Calicos and torties are nearly always girls</small></span></label>
         <label class="big-choice"><input type="radio" name="gender" value="male"><span><b>Boy</b><small>Often goofy and affectionate</small></span></label>
         <label class="big-choice"><input type="radio" name="gender" value="" checked><span><b>Either</b><small>Personality first</small></span></label></div></fieldset></div>
-      <div class="quiz-q"><fieldset><legend>What is your budget?</legend>
-        <div class="range-wrap"><input type="range" id="q-budget" name="budget" min="{{ MIN_PRICE }}" max="{{ MAX_PRICE }}" step="25" value="{{ MAX_PRICE }}" aria-label="Maximum budget"><output class="range-out" id="q-budget-out" for="q-budget">${{ MAX_PRICE|intcomma }}</output></div>
-        <p class="help-text">Every kitten is between ${{ MIN_PRICE }} and ${{ MAX_PRICE|intcomma }}.</p></fieldset></div>
       <div class="step-nav"><button type="button" class="btn btn-ghost" data-back hidden>Back</button><button type="button" class="btn btn-primary" data-next hidden>Next</button><button type="submit" class="btn btn-gold" data-submit>Show my matches</button></div>
     </form>
   </div>

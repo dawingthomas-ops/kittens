@@ -229,7 +229,7 @@ def to_jpeg_bytes(img, quality=86):
 
 
 def og_image(path, width=1200, height=630):
-    """Branded social-share card: crown mark, wordmark and price promise."""
+    """Branded social-share card: crown mark, wordmark and kitten invitation."""
     from PIL import ImageFont
 
     img = _gradient((width, height), (43, 22, 66), (91, 58, 154)).convert("RGBA")
@@ -274,8 +274,8 @@ def og_image(path, width=1200, height=630):
     d.text((60, 235), "American Munchkin", font=font(42, True), fill=(255, 255, 255))
     d.text((60, 292), "House", font=font(58, True), fill=gold)
     d.text((62, 440), "Home-raised Munchkin kittens", font=font(34), fill=(226, 214, 246))
-    d.rounded_rectangle([60, 505, 330, 565], radius=30, fill=gold)
-    d.text((86, 517), "$800 - $1,000", font=font(32, True), fill=(43, 22, 66))
+    d.rounded_rectangle([60, 505, 360, 565], radius=30, fill=gold)
+    d.text((82, 519), "Meet our kittens", font=font(26, True), fill=(43, 22, 66))
     img.convert("RGB").save(path, "PNG", optimize=True)
 
 
