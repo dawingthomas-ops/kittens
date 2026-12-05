@@ -98,6 +98,41 @@
     }, { threshold: 0.35 }).observe(j);
   });
 
+  /* ---------- approved customer review carousel ---------- */
+  document.querySelectorAll("[data-review-carousel]").forEach(function (carousel) {
+    var track = carousel.querySelector(".review-carousel-track");
+    var controls = carousel.querySelector(".review-carousel-controls");
+    var prev = carousel.querySelector('[data-review-direction="-1"]');
+    var next = carousel.querySelector('[data-review-direction="1"]');
+    if (!track || !controls || !prev || !next) return;
+
+    function syncReviewControls() {
+      var max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max <= 1;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    }
+
+    function moveReviews(direction) {
+      var slide = track.querySelector(".review-carousel-slide");
+      if (!slide) return;
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      track.scrollBy({ left: direction * (slide.getBoundingClientRect().width + gap), behavior: reduce ? "auto" : "smooth" });
+    }
+
+    prev.addEventListener("click", function () { moveReviews(-1); });
+    next.addEventListener("click", function () { moveReviews(1); });
+    track.addEventListener("scroll", syncReviewControls, { passive: true });
+    window.addEventListener("resize", syncReviewControls);
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        moveReviews(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+    syncReviewControls();
+  });
+
   /* ---------- count-up numbers ---------- */
   document.querySelectorAll("[data-count]").forEach(function (el) {
     var target = parseInt(el.getAttribute("data-count"), 10);

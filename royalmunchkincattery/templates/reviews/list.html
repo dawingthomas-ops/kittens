@@ -55,17 +55,32 @@
       </figure>
     </div>
   </section>
-  <div class="review-grid" style="margin-top:2rem">
-    {% for t in testimonials %}
-    <figure class="review-card reveal" style="margin:0">
-      {% include "partials/stars.html" with rating=t.rating %}
-      <blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote>
-      <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">{{ t.author_name|slice:":1" }}</span>{% endif %}<div><cite>{{ t.author_name }}</cite><small>{% if t.kitten %}Adopted {{ t.kitten.name }}{% endif %}</small></div></footer></figcaption>
-    </figure>
-    {% empty %}
-    <p class="empty-state">No reviews have been published yet. If you have adopted from us, we would love to hear how your kitten is doing.</p>
-    {% endfor %}
-  </div>
-  <div class="btn-row" style="margin-top:2.4rem"><a class="btn btn-primary" href="{% url 'reviews:submit' %}">Share your experience</a></div>
+  <section class="review-stories" aria-labelledby="review-stories-heading">
+    <div class="section-head">
+      <span class="kicker">Shared by adopters</span>
+      <h2 id="review-stories-heading">Customer reviews</h2>
+      <p class="lede">Every adoption is different. These approved reviews remain in the customer’s own words; names and locations are omitted for privacy.</p>
+    </div>
+    <div class="review-grid">
+      {% for t in testimonials %}
+      <figure class="review-card reveal" style="margin:0">
+        {% include "partials/stars.html" with rating=t.rating %}
+        <blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote>
+        <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">C</span>{% endif %}<div><cite>Customer</cite><small>{% if t.kitten %}Adopted {{ t.kitten.name }}{% endif %}</small></div></footer></figcaption>
+      </figure>
+      {% empty %}
+      <div class="review-empty-state">
+        <span class="review-empty-mark" aria-hidden="true">&ldquo;</span>
+        <div>
+          <span class="kicker">The next story starts with you</span>
+          <h3>No approved reviews yet</h3>
+          <p>We publish feedback only after a real customer submits it and our team approves it. We never invent or rewrite reviews. If you have adopted from us, share what stood out, what your kitten’s first days at home were like, or what you would tell another prospective adopter. A few honest, specific sentences can be more helpful than general praise.</p>
+          <a class="btn btn-primary" href="{% url 'reviews:submit' %}">Share your experience</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% if testimonials %}<div class="btn-row" style="margin-top:2.4rem"><a class="btn btn-primary" href="{% url 'reviews:submit' %}">Share your experience</a></div>{% endif %}
 </div></section>
 {% endblock %}

@@ -7,9 +7,14 @@ from .models import Testimonial
 class TestimonialPublicSerializer(serializers.ModelSerializer):
     """Read-only shape for approved testimonials shown on the site."""
 
+    author_name = serializers.SerializerMethodField()
+
     class Meta:
         model = Testimonial
         fields = ["id", "author_name", "rating", "body", "photo", "submitted_at"]
+
+    def get_author_name(self, obj):
+        return "Customer"
 
 
 class TestimonialCreateSerializer(serializers.ModelSerializer):

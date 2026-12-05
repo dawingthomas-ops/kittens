@@ -40,7 +40,6 @@
 <section class="section" aria-labelledby="featured-h">
   <div class="container">
     <div class="section-head row">
-      <div><span class="kicker">{% if available_count %}{{ available_count }} kittens currently available{% else %}Every kitten has a story{% endif %}</span><h2 id="featured-h" style="margin:0">Meet the kittens</h2></div>
       <a class="text-link" href="{% url 'kittens:list' %}">See all kitten profiles <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="kitten-grid reveal">
@@ -106,14 +105,21 @@
 <section class="section section-tint" aria-labelledby="reviews-h">
   <div class="container">
     <div class="section-head row"><div><span class="kicker">Kind words from families</span><h2 id="reviews-h" style="margin:0">Families who brought a kitten home</h2></div><a class="btn btn-ghost btn-sm" href="{% url 'reviews:list' %}">Read all reviews</a></div>
-    <div class="review-grid">
+    <p class="review-section-intro">These approved customer reviews are shared in the writers’ own words. Names are kept private; use the arrows or swipe to read them all.</p>
+    <div class="review-carousel" data-review-carousel>
+      <div class="review-carousel-controls" hidden>
+        <button class="btn btn-ghost btn-sm" type="button" data-review-direction="-1" aria-label="Previous reviews">&larr; Previous</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-review-direction="1" aria-label="Next reviews">Next &rarr;</button>
+      </div>
+      <div class="review-carousel-track" id="home-reviews-track" role="region" aria-label="Customer reviews" aria-roledescription="carousel" tabindex="0">
       {% for t in testimonials %}
-      <figure class="review-card reveal" style="margin:0">
+      <figure class="review-card review-carousel-slide reveal" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of {{ testimonials|length }}" style="margin:0">
         {% include "partials/stars.html" with rating=t.rating %}
         <blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote>
-        <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">{{ t.author_name|slice:":1" }}</span>{% endif %}<div><cite>{{ t.author_name }}</cite>{% if t.kitten %}<small>Adopted {{ t.kitten.name }}</small>{% endif %}</div></footer></figcaption>
+        <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">C</span>{% endif %}<div><cite>Customer</cite>{% if t.kitten %}<small>Adopted {{ t.kitten.name }}</small>{% endif %}</div></footer></figcaption>
       </figure>
       {% endfor %}
+      </div>
     </div>
   </div>
 </section>

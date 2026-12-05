@@ -468,6 +468,45 @@ class ReviewModerationTests(TestCase):
         self.assertContains(self.client.get("/reviews/"), "Lovely cat")
         self.assertIn("aggregateRating", self.client.get(k.get_absolute_url()).content.decode())
 
+    def test_homepage_carousel_includes_every_approved_review(self):
+        for index in range(8):
+            testimonial = Testimonial.objects.create(
+                author_name=f"Family {index}",
+                rating=5,
+                body=f"Approved review {index}",
+            )
+            testimonial.approve()
+        Testimonial.objects.create(author_name="Pending family", rating=5, body="Pending review")
+
+        response = self.client.get("/")
+
+        self.assertEqual(len(response.context["testimonials"]), 8)
+        for index in range(8):
+            self.assertContains(response, f"Approved review {index}")
+        self.assertNotContains(response, "Pending review")
+        self.assertContains(response, 'aria-roledescription="carousel"')
+        self.assertContains(response, 'aria-label="Next reviews"')
+
+    def test_public_reviews_omit_customer_names(self):
+        kitten = make_kitten()
+        testimonial = Testimonial.objects.create(
+            author_name="Private Reviewer Name",
+            rating=5,
+            body="A real customer's review stays in their own words.",
+            kitten=kitten,
+        )
+        testimonial.approve()
+
+        for path in ("/", "/reviews/", kitten.get_absolute_url()):
+            response = self.client.get(path)
+            self.assertContains(response, "A real customer")
+            self.assertContains(response, "Customer")
+            self.assertNotContains(response, "Private Reviewer Name")
+
+        public_review = self.client.get("/api/testimonials/").json()["results"][0]
+        self.assertEqual(public_review["author_name"], "Customer")
+        self.assertNotIn("Private Reviewer Name", str(public_review))
+
     def test_api_cannot_publish_a_review_directly(self):
         r = self.client.post("/api/testimonials/submit/", dict(author_name="Mal", rating=5, body="spam", is_approved=True))
         self.assertEqual(r.status_code, 201)

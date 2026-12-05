@@ -28,7 +28,7 @@ class HomeView(TemplateView):
         if not featured_kittens:
             featured_kittens = list(_open_kittens()[:6])
         ctx["featured_kittens"] = featured_kittens
-        ctx["testimonials"] = Testimonial.objects.filter(is_approved=True).select_related("kitten")[:6]
+        ctx["testimonials"] = Testimonial.objects.filter(is_approved=True).select_related("kitten")
         ctx["recent_posts"] = Post.objects.filter(is_published=True)[:3]
         ctx["faqs"] = FAQS[:5]
         ctx["journey_steps"] = JOURNEY_STEPS
