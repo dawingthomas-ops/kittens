@@ -24,7 +24,7 @@
     "seller": {"@type": "Organization", "name": "{{ SITE_NAME|escapejs }}"}
   }{% if review_count %},
   "aggregateRating": {"@type": "AggregateRating", "ratingValue": "{{ average_rating|floatformat:1 }}", "reviewCount": {{ review_count }}},
-  "review": [{% for t in approved_testimonials %}{"@type": "Review", "author": {"@type": "Person", "name": "Customer"}, "reviewRating": {"@type": "Rating", "ratingValue": {{ t.rating }}, "bestRating": 5}, "reviewBody": "{{ t.body|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]{% endif %}
+  "review": [{% for t in approved_testimonials %}{"@type": "Review", "author": {"@type": "Person", "name": "{% if t.is_author_name_public %}{{ t.author_name|escapejs }}{% else %}Customer{% endif %}"}, "reviewRating": {"@type": "Rating", "ratingValue": {{ t.rating }}, "bestRating": 5}, "reviewBody": "{{ t.body|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]{% endif %}
 }
 </script>
 {% endblock %}
@@ -118,7 +118,7 @@
 {% if approved_testimonials %}
 <section class="section section-tint"><div class="container">
   <h2>What families say</h2>
-  <div class="review-grid">{% for t in approved_testimonials %}<figure class="review-card" style="margin:0">{% include "partials/stars.html" with rating=t.rating %}<blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote><figcaption><cite>Customer</cite></figcaption></figure>{% endfor %}</div>
+  <div class="review-grid">{% for t in approved_testimonials %}<figure class="review-card" style="margin:0">{% include "partials/stars.html" with rating=t.rating %}<blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote><figcaption><cite>{% if t.is_author_name_public %}{{ t.author_name }}{% else %}Customer{% endif %}</cite></figcaption></figure>{% endfor %}</div>
 </div></section>
 {% endif %}
 

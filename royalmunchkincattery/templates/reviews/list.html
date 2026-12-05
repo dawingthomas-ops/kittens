@@ -59,14 +59,14 @@
     <div class="section-head">
       <span class="kicker">Shared by adopters</span>
       <h2 id="review-stories-heading">Customer reviews</h2>
-      <p class="lede">Every adoption is different. These approved reviews remain in the customer’s own words; names and locations are omitted for privacy.</p>
+      <p class="lede">Every adoption is different. These approved reviews remain in the customer’s own words. Names appear only with the customer’s permission; locations are omitted for privacy.</p>
     </div>
     <div class="review-grid">
       {% for t in testimonials %}
       <figure class="review-card reveal" style="margin:0">
         {% include "partials/stars.html" with rating=t.rating %}
         <blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote>
-        <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">C</span>{% endif %}<div><cite>Customer</cite><small>{% if t.kitten %}Adopted {{ t.kitten.name }}{% endif %}</small></div></footer></figcaption>
+        <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">C</span>{% endif %}<div><cite>{% if t.is_author_name_public %}{{ t.author_name }}{% else %}Customer{% endif %}</cite><small>{% if t.kitten %}Adopted {{ t.kitten.name }}{% endif %}</small></div></footer></figcaption>
       </figure>
       {% empty %}
       <div class="review-empty-state">

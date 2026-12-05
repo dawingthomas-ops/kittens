@@ -17,6 +17,10 @@ class Testimonial(models.Model):
 
     author_name = models.CharField(max_length=100)
     author_city_state = models.CharField(max_length=100, blank=True, help_text="e.g. 'Denver, CO'")
+    is_author_name_public = models.BooleanField(
+        default=False,
+        help_text="The customer explicitly agreed to public attribution.",
+    )
     rating = models.PositiveSmallIntegerField(choices=[(i, f"{i} star{'s' if i != 1 else ''}") for i in range(1, 6)])
     body = models.TextField(max_length=1200)
     photo = models.ImageField(upload_to="testimonials/", blank=True, null=True)

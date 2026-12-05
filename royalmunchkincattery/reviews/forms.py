@@ -12,10 +12,14 @@ class TestimonialForm(HoneypotMixin, forms.ModelForm):
         required=True,
         label="I confirm this review is about my own experience as a customer.",
     )
+    is_author_name_public = forms.BooleanField(
+        required=False,
+        label="I agree to have my name shown with my review.",
+    )
 
     class Meta:
         model = Testimonial
-        fields = ["kitten", "author_name", "rating", "body", "photo"]
+        fields = ["kitten", "author_name", "rating", "body", "photo", "is_author_name_public"]
         widgets = {
             "body": forms.Textarea(attrs={"rows": 5, "maxlength": 1200}),
             "photo": forms.ClearableFileInput(attrs={"accept": "image/*"}),

@@ -452,10 +452,33 @@ class ReviewModerationTests(TestCase):
         self.assertEqual(r.status_code, 302)
         t = Testimonial.objects.get()
         self.assertFalse(t.is_approved)
+        self.assertFalse(t.is_author_name_public)
         self.assertNotContains(self.client.get("/reviews/"), "Wonderful")
         self.assertNotContains(self.client.get(k.get_absolute_url()), "Wonderful")
         self.assertEqual(self.client.get("/api/testimonials/").json()["results"], [])
         self.assertNotIn("aggregateRating", self.client.get("/reviews/").content.decode())
+
+    def test_customer_can_opt_in_to_public_name(self):
+        response = self.client.post(
+            "/reviews/submit/",
+            dict(
+                author_name="Dee",
+                rating=5,
+                body="My genuine experience.",
+                website="",
+                confirm_customer="on",
+                is_author_name_public="on",
+            ),
+        )
+
+        self.assertEqual(response.status_code, 302)
+        testimonial = Testimonial.objects.get()
+        self.assertTrue(testimonial.is_author_name_public)
+        self.assertFalse(testimonial.is_approved)
+        self.assertNotContains(self.client.get("/"), "Dee")
+
+        testimonial.approve()
+        self.assertContains(self.client.get("/"), "Dee")
 
     def test_submission_requires_customer_confirmation(self):
         response = self.client.post("/reviews/submit/", dict(
@@ -537,6 +560,23 @@ class ReviewModerationTests(TestCase):
         public_review = self.client.get("/api/testimonials/").json()["results"][0]
         self.assertEqual(public_review["author_name"], "Customer")
         self.assertNotIn("Private Reviewer Name", str(public_review))
+
+    def test_consented_customer_name_is_public_on_review_surfaces(self):
+        kitten = make_kitten()
+        testimonial = Testimonial.objects.create(
+            author_name="Consenting Reviewer",
+            is_author_name_public=True,
+            rating=5,
+            body="A customer-approved name appears with this review.",
+            kitten=kitten,
+        )
+        testimonial.approve()
+
+        for path in ("/", "/reviews/", kitten.get_absolute_url()):
+            self.assertContains(self.client.get(path), "Consenting Reviewer")
+
+        public_review = self.client.get("/api/testimonials/").json()["results"][0]
+        self.assertEqual(public_review["author_name"], "Consenting Reviewer")
 
     def test_api_cannot_publish_a_review_directly(self):
         r = self.client.post("/api/testimonials/submit/", dict(author_name="Mal", rating=5, body="spam", is_approved=True))
@@ -729,17 +769,36 @@ class SeedCommandTests(TestCase):
 
     def test_verified_customer_reviews_are_migrated_and_approved(self):
         testimonials = Testimonial.objects.filter(is_approved=True)
+        expected_names = {
+            "Emily Carter",
+            "Michael Thompson",
+            "Sarah Williams",
+            "Daniel Robinson",
+            "Olivia Martinez",
+            "James Anderson",
+            "Sophia Davis",
+            "Christopher Lewis",
+            "Amanda Wilson",
+            "Benjamin Clark",
+        }
 
         self.assertEqual(testimonials.count(), 10)
         self.assertEqual(Testimonial.objects.filter(is_approved=False).count(), 0)
         self.assertTrue(all(review.rating == 5 for review in testimonials))
-        self.assertTrue(all(review.author_name == "Customer" for review in testimonials))
+        self.assertEqual(set(testimonials.values_list("author_name", flat=True)), expected_names)
+        self.assertTrue(all(review.is_author_name_public for review in testimonials))
+        self.assertTrue(all(not review.author_city_state for review in testimonials))
 
         expected_bodies = set(testimonials.values_list("body", flat=True))
         displayed_bodies = set()
+        displayed_names = set()
         for page_number in range(1, 5):
             response = self.client.get("/" if page_number == 1 else f"/?reviews_page={page_number}")
             self.assertEqual(response.context["testimonials"].number, page_number)
             self.assertContains(response, f"Page {page_number} of 4")
             displayed_bodies.update(review.body for review in response.context["testimonials"])
+            for review in response.context["testimonials"]:
+                self.assertContains(response, review.author_name)
+                displayed_names.add(review.author_name)
         self.assertEqual(displayed_bodies, expected_bodies)
+        self.assertEqual(displayed_names, expected_names)

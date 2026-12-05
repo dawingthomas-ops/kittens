@@ -111,7 +111,7 @@
       <figure class="review-card reveal" style="margin:0">
         {% include "partials/stars.html" with rating=t.rating %}
         <blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote>
-        <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">C</span>{% endif %}<div><cite>Customer</cite>{% if t.kitten %}<small>Adopted {{ t.kitten.name }}</small>{% endif %}</div></footer></figcaption>
+        <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">C</span>{% endif %}<div><cite>{% if t.is_author_name_public %}{{ t.author_name }}{% else %}Customer{% endif %}</cite>{% if t.kitten %}<small>Adopted {{ t.kitten.name }}</small>{% endif %}</div></footer></figcaption>
       </figure>
       {% endfor %}
     </div>

@@ -17,10 +17,10 @@ class TestimonialAdmin(admin.ModelAdmin):
     actions = [approve_testimonials]
     readonly_fields = [
         "id", "submitted_at", "approved_at", "approved_by", "author_name",
-        "rating", "photo", "kitten", "reservation", "body",
+        "is_author_name_public", "rating", "photo", "kitten", "reservation", "body",
     ]
     fieldsets = (
-        ("Customer", {"fields": ("author_name", "rating", "photo")}),
+        ("Customer", {"fields": ("author_name", "is_author_name_public", "rating", "photo")}),
         ("Linked record", {"fields": ("kitten", "reservation")}),
         ("Review", {"fields": ("body", "is_approved")}),
         ("Moderation", {"fields": ("approved_at", "approved_by", "submitted_at", "id")}),
