@@ -11,8 +11,7 @@ from .models import Reservation
 
 
 class ReservationFormView(View):
-    """Server-rendered reservation form, progressively enhanced by JS for the
-    animated stepper. Works fully without JavaScript."""
+    """Single-page reservation form; submissions are saved before emails are sent."""
 
     template_name = "reservations/form.html"
 

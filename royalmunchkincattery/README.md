@@ -61,7 +61,7 @@ Individual kitten prices are validated by model validators and a database `CHECK
 - The unused `Post` model had no URLs or templates. It now powers the journal.
 
 ## Deployment
-Same as before: Render (`render.yaml`, `Procfile`), or Docker. Production env example is in `.env.example`. Remember: with `USE_S3=True` fill in the AWS variables, and run on Postgres if you expect more than light traffic. The default in-memory cache is per-process; use Redis if you add workers and want shared rate limits.
+Same as before: Render (`render.yaml`, `Procfile`), or Docker. Production env example is in `.env.example`. For Render email delivery, set `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` to the Gmail account and App Password, `ADMIN_NOTIFICATION_EMAIL` to the site inbox, and `DEFAULT_FROM_EMAIL` to that account or a verified sender alias. The app refuses to start in production if required SMTP settings are missing, email addresses are malformed, or transport encryption is not configured; SMTP acceptance still depends on the provider and account being active. Remember: with `USE_S3=True` fill in the AWS variables, and run on Postgres if you expect more than light traffic. The default in-memory cache is per-process; use Redis if you add workers and want shared rate limits.
 
 ## Project layout
 ```

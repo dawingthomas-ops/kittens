@@ -73,7 +73,7 @@ services:
       - key: EMAIL_HOST_PASSWORD
         sync: false
       - key: DEFAULT_FROM_EMAIL
-        value: "American Munchkin House <dawingthomas@gmail.com>"
+        sync: false
       - key: ADMIN_NOTIFICATION_EMAIL
         sync: false
       - key: PYTHON_VERSION

@@ -9,10 +9,12 @@ through core.context_processors.site_meta.
 """
 
 import sys
+from email.utils import parseaddr
 from pathlib import Path
 
 from decouple import Csv, config
-from django.core.exceptions import ImproperlyConfigured
+from django.core.exceptions import ImproperlyConfigured, ValidationError
+from django.core.validators import validate_email
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TESTING = "test" in sys.argv
@@ -250,15 +252,61 @@ EMAIL_BACKEND = config("EMAIL_BACKEND", default="django.core.mail.backends.conso
 EMAIL_HOST = config("EMAIL_HOST", default="")
 EMAIL_PORT = config("EMAIL_PORT", default=587, cast=int)
 EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=True, cast=bool)
+EMAIL_USE_SSL = config("EMAIL_USE_SSL", default=False, cast=bool)
 EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 EMAIL_TIMEOUT = 10
-DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="American Munchkin House <dawingthomas@gmail.com>")
+DEFAULT_FROM_EMAIL = config(
+    "DEFAULT_FROM_EMAIL",
+    default=f"American Munchkin House <{EMAIL_HOST_USER}>" if EMAIL_HOST_USER else "",
+)
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 # Where every reservation, contact and waitlist notification is delivered.
-ADMIN_NOTIFICATION_EMAIL = config("ADMIN_NOTIFICATION_EMAIL", default="dawingthomas@gmail.com")
+ADMIN_NOTIFICATION_EMAIL = config("ADMIN_NOTIFICATION_EMAIL", default="")
 ADMINS = [("Site Admin", ADMIN_NOTIFICATION_EMAIL)]
+
+EMAIL_SETUP_COMMANDS = ("collectstatic", "makemigrations", "migrate", "showmigrations")
+SKIP_PRODUCTION_EMAIL_CHECK = any(command in sys.argv for command in EMAIL_SETUP_COMMANDS)
+if not DEBUG and not TESTING and not SKIP_PRODUCTION_EMAIL_CHECK:
+    if EMAIL_BACKEND != "django.core.mail.backends.smtp.EmailBackend":
+        raise ImproperlyConfigured(
+            "Production must use django.core.mail.backends.smtp.EmailBackend."
+        )
+
+    required_email_settings = {
+        "EMAIL_HOST": EMAIL_HOST,
+        "EMAIL_HOST_USER": EMAIL_HOST_USER,
+        "EMAIL_HOST_PASSWORD": EMAIL_HOST_PASSWORD,
+        "DEFAULT_FROM_EMAIL": DEFAULT_FROM_EMAIL,
+        "ADMIN_NOTIFICATION_EMAIL": ADMIN_NOTIFICATION_EMAIL,
+    }
+    missing_email_settings = [
+        name for name, value in required_email_settings.items() if not value.strip()
+    ]
+    if missing_email_settings:
+        raise ImproperlyConfigured(
+            "Production email settings are missing: "
+            + ", ".join(missing_email_settings)
+            + "."
+        )
+    if EMAIL_PORT <= 0:
+        raise ImproperlyConfigured("EMAIL_PORT must be a positive port number.")
+    if EMAIL_USE_TLS == EMAIL_USE_SSL:
+        raise ImproperlyConfigured(
+            "Production email must enable exactly one of EMAIL_USE_TLS or EMAIL_USE_SSL."
+        )
+
+    for setting_name, address in (
+        ("DEFAULT_FROM_EMAIL", parseaddr(DEFAULT_FROM_EMAIL)[1]),
+        ("ADMIN_NOTIFICATION_EMAIL", ADMIN_NOTIFICATION_EMAIL),
+    ):
+        try:
+            validate_email(address)
+        except ValidationError as exc:
+            raise ImproperlyConfigured(
+                f"{setting_name} must contain a valid email address."
+            ) from exc
 
 # ---------------------------------------------------------------------------
 # Business rules
