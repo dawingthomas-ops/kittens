@@ -94,6 +94,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
     "django.contrib.humanize",
+    "anymail",
     "rest_framework",
     "django_filters",
     "storages",
@@ -256,6 +257,8 @@ EMAIL_USE_SSL = config("EMAIL_USE_SSL", default=False, cast=bool)
 EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 EMAIL_TIMEOUT = 10
+RESEND_API_KEY = config("RESEND_API_KEY", default="")
+ANYMAIL = {"RESEND_API_KEY": RESEND_API_KEY}
 DEFAULT_FROM_EMAIL = config(
     "DEFAULT_FROM_EMAIL",
     default=f"American Munchkin House <{EMAIL_HOST_USER}>" if EMAIL_HOST_USER else "",
@@ -269,18 +272,25 @@ ADMINS = [("Site Admin", ADMIN_NOTIFICATION_EMAIL)]
 EMAIL_SETUP_COMMANDS = ("collectstatic", "makemigrations", "migrate", "showmigrations")
 SKIP_PRODUCTION_EMAIL_CHECK = any(command in sys.argv for command in EMAIL_SETUP_COMMANDS)
 if not DEBUG and not TESTING and not SKIP_PRODUCTION_EMAIL_CHECK:
-    if EMAIL_BACKEND != "django.core.mail.backends.smtp.EmailBackend":
+    if EMAIL_BACKEND == "anymail.backends.resend.EmailBackend":
+        required_email_settings = {
+            "RESEND_API_KEY": RESEND_API_KEY,
+            "DEFAULT_FROM_EMAIL": DEFAULT_FROM_EMAIL,
+            "ADMIN_NOTIFICATION_EMAIL": ADMIN_NOTIFICATION_EMAIL,
+        }
+    elif EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend":
+        required_email_settings = {
+            "EMAIL_HOST": EMAIL_HOST,
+            "EMAIL_HOST_USER": EMAIL_HOST_USER,
+            "EMAIL_HOST_PASSWORD": EMAIL_HOST_PASSWORD,
+            "DEFAULT_FROM_EMAIL": DEFAULT_FROM_EMAIL,
+            "ADMIN_NOTIFICATION_EMAIL": ADMIN_NOTIFICATION_EMAIL,
+        }
+    else:
         raise ImproperlyConfigured(
-            "Production must use django.core.mail.backends.smtp.EmailBackend."
+            "Production email backend must use Resend API or SMTP."
         )
 
-    required_email_settings = {
-        "EMAIL_HOST": EMAIL_HOST,
-        "EMAIL_HOST_USER": EMAIL_HOST_USER,
-        "EMAIL_HOST_PASSWORD": EMAIL_HOST_PASSWORD,
-        "DEFAULT_FROM_EMAIL": DEFAULT_FROM_EMAIL,
-        "ADMIN_NOTIFICATION_EMAIL": ADMIN_NOTIFICATION_EMAIL,
-    }
     missing_email_settings = [
         name for name, value in required_email_settings.items() if not value.strip()
     ]
@@ -290,16 +300,17 @@ if not DEBUG and not TESTING and not SKIP_PRODUCTION_EMAIL_CHECK:
             + ", ".join(missing_email_settings)
             + "."
         )
-    if EMAIL_PORT <= 0:
-        raise ImproperlyConfigured("EMAIL_PORT must be a positive port number.")
-    if EMAIL_USE_TLS == EMAIL_USE_SSL:
-        raise ImproperlyConfigured(
-            "Production email must enable exactly one of EMAIL_USE_TLS or EMAIL_USE_SSL."
-        )
+    if EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend":
+        if EMAIL_PORT <= 0:
+            raise ImproperlyConfigured("EMAIL_PORT must be a positive port number.")
+        if EMAIL_USE_TLS == EMAIL_USE_SSL:
+            raise ImproperlyConfigured(
+                "Production email must enable exactly one of EMAIL_USE_TLS or EMAIL_USE_SSL."
+            )
 
     for setting_name, address in (
         ("DEFAULT_FROM_EMAIL", parseaddr(DEFAULT_FROM_EMAIL)[1]),
-        ("ADMIN_NOTIFICATION_EMAIL", ADMIN_NOTIFICATION_EMAIL),
+        ("ADMIN_NOTIFICATION_EMAIL", parseaddr(ADMIN_NOTIFICATION_EMAIL)[1]),
     ):
         try:
             validate_email(address)
