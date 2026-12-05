@@ -441,6 +441,9 @@ class FormFlowTests(TestCase):
 
 @override_settings(ALLOWED_HOSTS=["testserver"])
 class ReviewModerationTests(TestCase):
+    def setUp(self):
+        Testimonial.objects.all().delete()
+
     def test_submission_is_unapproved_and_hidden_everywhere(self):
         k = make_kitten()
         r = self.client.post("/reviews/submit/", dict(author_name="Dee", author_city_state="Reno, NV", rating=5,
@@ -468,7 +471,14 @@ class ReviewModerationTests(TestCase):
         self.assertContains(self.client.get("/reviews/"), "Lovely cat")
         self.assertIn("aggregateRating", self.client.get(k.get_absolute_url()).content.decode())
 
-    def test_homepage_carousel_includes_every_approved_review(self):
+    def test_homepage_invites_real_reviews_when_none_are_approved(self):
+        response = self.client.get("/")
+
+        self.assertContains(response, "No approved reviews yet")
+        self.assertContains(response, "Share your experience")
+        self.assertNotContains(response, "Customer review pages")
+
+    def test_homepage_paginates_approved_reviews_only(self):
         for index in range(8):
             testimonial = Testimonial.objects.create(
                 author_name=f"Family {index}",
@@ -477,15 +487,36 @@ class ReviewModerationTests(TestCase):
             )
             testimonial.approve()
         Testimonial.objects.create(author_name="Pending family", rating=5, body="Pending review")
+        approved_bodies = list(
+            Testimonial.objects.filter(is_approved=True)
+            .order_by("-submitted_at", "-id")
+            .values_list("body", flat=True)
+        )
 
         response = self.client.get("/")
 
-        self.assertEqual(len(response.context["testimonials"]), 8)
-        for index in range(8):
-            self.assertContains(response, f"Approved review {index}")
+        self.assertEqual(response.context["testimonials"].paginator.count, 8)
+        self.assertEqual(len(response.context["testimonials"]), 3)
+        for body in approved_bodies[:3]:
+            self.assertContains(response, body)
+        for body in approved_bodies[3:]:
+            self.assertNotContains(response, body)
         self.assertNotContains(response, "Pending review")
-        self.assertContains(response, 'aria-roledescription="carousel"')
-        self.assertContains(response, 'aria-label="Next reviews"')
+        self.assertContains(response, "Page 1 of 3")
+        self.assertContains(response, 'aria-label="Customer review pages"')
+
+        second_page = self.client.get("/?reviews_page=2")
+        self.assertEqual(second_page.context["testimonials"].number, 2)
+        for body in approved_bodies[3:6]:
+            self.assertContains(second_page, body)
+        for body in approved_bodies[:3] + approved_bodies[6:]:
+            self.assertNotContains(second_page, body)
+        self.assertContains(second_page, "Page 2 of 3")
+
+        last_page = self.client.get("/?reviews_page=3")
+        self.assertEqual(len(last_page.context["testimonials"]), 2)
+        for body in approved_bodies[6:]:
+            self.assertContains(last_page, body)
 
     def test_public_reviews_omit_customer_names(self):
         kitten = make_kitten()
@@ -686,11 +717,29 @@ class ApiTests(TestCase):
 class SeedCommandTests(TestCase):
     def test_seeds_are_valid_and_in_price_range(self):
         from django.core.management import call_command
+        review_count = Testimonial.objects.count()
         call_command("seed_demo_data", verbosity=0)
         call_command("seed_journal", verbosity=0)
         self.assertEqual(Kitten.objects.count(), 8)
         self.assertTrue(all(800 <= k.price <= 1000 for k in Kitten.objects.all()))
         self.assertEqual(Post.objects.count(), 7)
-        self.assertEqual(Testimonial.objects.count(), 0)  # never seed fake reviews
+        self.assertEqual(Testimonial.objects.count(), review_count)  # demo commands never seed reviews
         call_command("seed_demo_data", "--clear", verbosity=0)
         self.assertEqual(Kitten.objects.count(), 0)
+
+    def test_verified_customer_reviews_are_migrated_and_approved(self):
+        testimonials = Testimonial.objects.filter(is_approved=True)
+
+        self.assertEqual(testimonials.count(), 10)
+        self.assertEqual(Testimonial.objects.filter(is_approved=False).count(), 0)
+        self.assertTrue(all(review.rating == 5 for review in testimonials))
+        self.assertTrue(all(review.author_name == "Customer" for review in testimonials))
+
+        expected_bodies = set(testimonials.values_list("body", flat=True))
+        displayed_bodies = set()
+        for page_number in range(1, 5):
+            response = self.client.get("/" if page_number == 1 else f"/?reviews_page={page_number}")
+            self.assertEqual(response.context["testimonials"].number, page_number)
+            self.assertContains(response, f"Page {page_number} of 4")
+            displayed_bodies.update(review.body for review in response.context["testimonials"])
+        self.assertEqual(displayed_bodies, expected_bodies)

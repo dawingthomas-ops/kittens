@@ -101,29 +101,40 @@
   </div>
 </section>
 
-{% if testimonials %}
 <section class="section section-tint" aria-labelledby="reviews-h">
   <div class="container">
-    <div class="section-head row"><div><span class="kicker">Kind words from families</span><h2 id="reviews-h" style="margin:0">Families who brought a kitten home</h2></div><a class="btn btn-ghost btn-sm" href="{% url 'reviews:list' %}">Read all reviews</a></div>
-    <p class="review-section-intro">These approved customer reviews are shared in the writers’ own words. Names are kept private; use the arrows or swipe to read them all.</p>
-    <div class="review-carousel" data-review-carousel>
-      <div class="review-carousel-controls" hidden>
-        <button class="btn btn-ghost btn-sm" type="button" data-review-direction="-1" aria-label="Previous reviews">&larr; Previous</button>
-        <button class="btn btn-ghost btn-sm" type="button" data-review-direction="1" aria-label="Next reviews">Next &rarr;</button>
-      </div>
-      <div class="review-carousel-track" id="home-reviews-track" role="region" aria-label="Customer reviews" aria-roledescription="carousel" tabindex="0">
+    <div class="section-head row"><div><span class="kicker">Shared by adopters</span><h2 id="reviews-h" style="margin:0">Customer reviews</h2></div><a class="btn btn-ghost btn-sm" href="{% url 'reviews:list' %}">Read all reviews</a></div>
+    {% if testimonials %}
+    <p class="review-section-intro">These approved customer reviews are shared in the writers’ own words. Names are kept private. Browse the pages to read more.</p>
+    <div class="review-grid">
       {% for t in testimonials %}
-      <figure class="review-card review-carousel-slide reveal" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of {{ testimonials|length }}" style="margin:0">
+      <figure class="review-card reveal" style="margin:0">
         {% include "partials/stars.html" with rating=t.rating %}
         <blockquote>&ldquo;{{ t.body }}&rdquo;</blockquote>
         <figcaption><footer>{% if t.photo %}<img class="avatar" src="{{ t.photo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="avatar" aria-hidden="true">C</span>{% endif %}<div><cite>Customer</cite>{% if t.kitten %}<small>Adopted {{ t.kitten.name }}</small>{% endif %}</div></footer></figcaption>
       </figure>
       {% endfor %}
+    </div>
+    {% if testimonials.paginator.num_pages > 1 %}
+    <nav class="pager" aria-label="Customer review pages">
+      {% if testimonials.has_previous %}<a class="btn btn-ghost btn-sm" href="?reviews_page={{ testimonials.previous_page_number }}#reviews-h" rel="prev">Previous</a>{% endif %}
+      <span class="muted" aria-current="page">Page {{ testimonials.number }} of {{ testimonials.paginator.num_pages }}</span>
+      {% if testimonials.has_next %}<a class="btn btn-ghost btn-sm" href="?reviews_page={{ testimonials.next_page_number }}#reviews-h" rel="next">Next</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="review-empty-state">
+      <span class="review-empty-mark" aria-hidden="true">&ldquo;</span>
+      <div>
+        <span class="kicker">The next story starts with you</span>
+        <h3>No approved reviews yet</h3>
+        <p>We share customer feedback in the writer’s own words after they submit it and our team approves it. If you have adopted from us, we’d love to hear about your experience.</p>
+        <a class="btn btn-primary" href="{% url 'reviews:submit' %}">Share your experience</a>
       </div>
     </div>
+    {% endif %}
   </div>
 </section>
-{% endif %}
 
 {% if recent_posts %}
 <section class="section" aria-labelledby="journal-h">

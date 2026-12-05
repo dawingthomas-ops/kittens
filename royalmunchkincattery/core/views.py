@@ -1,3 +1,4 @@
+from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.http import Http404
 from django.shortcuts import redirect, render
@@ -28,7 +29,8 @@ class HomeView(TemplateView):
         if not featured_kittens:
             featured_kittens = list(_open_kittens()[:6])
         ctx["featured_kittens"] = featured_kittens
-        ctx["testimonials"] = Testimonial.objects.filter(is_approved=True).select_related("kitten")
+        testimonials = Testimonial.objects.filter(is_approved=True).select_related("kitten").order_by("-submitted_at", "-id")
+        ctx["testimonials"] = Paginator(testimonials, 3).get_page(self.request.GET.get("reviews_page"))
         ctx["recent_posts"] = Post.objects.filter(is_published=True)[:3]
         ctx["faqs"] = FAQS[:5]
         ctx["journey_steps"] = JOURNEY_STEPS
