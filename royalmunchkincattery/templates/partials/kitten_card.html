@@ -18,7 +18,6 @@
     <ul class="chips">
       {% if kitten.energy != "unconfirmed" %}<li>{{ kitten.get_energy_display }}</li>{% endif %}
       <li>{{ kitten.age_label }}</li>
-      <li class="chip-ready{% if kitten.is_ready %} is-ready{% endif %}">{{ kitten.readiness_label }}</li>
     </ul>
     <a class="btn btn-gold kc-details-link" href="{{ kitten.get_absolute_url }}">Reserve <span aria-hidden="true">&rarr;</span></a>
   </div>
