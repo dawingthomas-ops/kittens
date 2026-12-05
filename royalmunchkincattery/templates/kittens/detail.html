@@ -50,7 +50,7 @@
       <h1>{{ kitten.name }}</h1>
       <p class="lede" style="margin-bottom:.4rem">{{ kitten.headline }}</p>
       <p class="muted" style="margin:0">{{ kitten.listing_title }}</p>
-      <div class="price-row"><span class="price">${{ kitten.price|floatformat:0|intcomma }}</span><span class="deposit">${{ kitten.deposit_amount|floatformat:0 }} deposit holds {{ kitten.name }}</span></div>
+      <div class="price-row"><span class="price">${{ kitten.price|floatformat:0|intcomma }}</span></div>
       {% if kitten.personality_list %}<ul class="tag-row" aria-label="Personality">{% for tag in kitten.personality_list %}<li>{{ tag|capfirst }}</li>{% endfor %}</ul>{% endif %}
 
       {% if kitten.is_open %}

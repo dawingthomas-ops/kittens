@@ -12,13 +12,16 @@ class ReservationForm(HoneypotMixin, forms.ModelForm):
     class Meta:
         model = Reservation
         fields = [
-            "full_name", "email", "phone", "contact_preference", "shipping_city", "shipping_state",
-            "delivery_method", "has_other_pets", "message",
+            "full_name", "email", "phone", "shipping_city", "shipping_state", "message",
         ]
         widgets = {
             "message": forms.Textarea(attrs={"rows": 4, "maxlength": 1000}),
-            "contact_preference": forms.RadioSelect,
-            "delivery_method": forms.RadioSelect,
+        }
+        labels = {
+            "full_name": "Name",
+            "phone": "Phone (optional)",
+            "shipping_state": "State",
+            "message": "Comment (optional)",
         }
 
     def __init__(self, *args, **kwargs):
@@ -29,12 +32,6 @@ class ReservationForm(HoneypotMixin, forms.ModelForm):
         self.fields["phone"].widget.attrs.update({"autocomplete": "tel", "inputmode": "tel"})
         self.fields["shipping_city"].widget.attrs.update({"autocomplete": "address-level2"})
         self.fields["shipping_state"].widget.attrs.update({"autocomplete": "address-level1"})
-
-    def clean(self):
-        cleaned = super().clean()
-        if cleaned.get("contact_preference") == Reservation.ContactPreference.PHONE and not cleaned.get("phone"):
-            self.add_error("phone", "Please add a phone number since you chose phone as your preferred contact.")
-        return cleaned
 
 
 class ReservationAdminForm(forms.ModelForm):

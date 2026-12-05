@@ -173,6 +173,17 @@ class PublicPageTests(TestCase):
         self.assertNotContains(self.client.get("/kittens/"), "Gone")
         self.assertEqual(self.client.get(self.adopted.get_absolute_url()).status_code, 200)
 
+    def test_kitten_card_reserve_button_opens_kitten_profile(self):
+        self.kitten.is_featured = True
+        self.kitten.save(update_fields=["is_featured"])
+        response = self.client.get("/")
+        self.assertContains(
+            response,
+            f'<a class="btn btn-gold kc-details-link" href="{self.kitten.get_absolute_url()}">Reserve '
+            '<span aria-hidden="true">&rarr;</span></a>',
+            html=True,
+        )
+
     def test_unconfirmed_kitten_facts_are_not_presented_as_known(self):
         kitten = make_kitten(
             "Silver",
@@ -305,8 +316,8 @@ class FormFlowTests(TestCase):
         cache.clear()
 
     def reserve_payload(self, **kw):
-        data = dict(full_name="Ann Buyer", email="ann@example.com", phone="", contact_preference="email",
-                    message_channel="email", shipping_city="Austin", shipping_state="TX", delivery_method="ground",
+        data = dict(full_name="Ann Buyer", email="ann@example.com", phone="555-123-4567",
+                    shipping_city="Austin", shipping_state="TX",
                     message="Hi", website="", submission_key=str(uuid.uuid4()))
         data.update(kw)
         return data
@@ -319,9 +330,13 @@ class FormFlowTests(TestCase):
             f"/reserve/{self.kitten.slug}/thank-you/{reservation.pk}/",
         )
         self.assertEqual(Reservation.objects.count(), 1)
+        self.assertEqual(reservation.shipping_city, "Austin")
+        self.assertEqual(reservation.phone, "555-123-4567")
         self.assertEqual(reservation.message_channel, Reservation.MessageChannel.EMAIL)
         self.assertEqual(mail.outbox[0].to, ["owner@example.com"])
         self.assertEqual(mail.outbox[0].reply_to, ["ann@example.com"])
+        self.assertIn("Phone: 555-123-4567", mail.outbox[0].body)
+        self.assertIn("Comment:", mail.outbox[0].body)
         self.assertEqual(mail.outbox[1].to, ["ann@example.com"])
         self.assertIn("Thank you for your interest", mail.outbox[1].body)
 
@@ -344,17 +359,18 @@ class FormFlowTests(TestCase):
         self.assertEqual(Reservation.objects.count(), 1)
         self.assertEqual(len(mail.outbox), 2)
 
-    def test_reservation_form_uses_email_without_business_phone_or_text_option(self):
+    def test_reservation_form_is_single_step_and_has_requested_fields(self):
         response = self.client.get(f"/reserve/{self.kitten.slug}/")
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, "Google Voice")
-        self.assertNotContains(response, "message_channel")
-        self.assertNotContains(response, "sms:")
-
-    def test_phone_required_when_phone_preferred(self):
-        r = self.client.post(f"/reserve/{self.kitten.slug}/", self.reserve_payload(contact_preference="phone"))
-        self.assertEqual(r.status_code, 422)
-        self.assertEqual(Reservation.objects.count(), 0)
+        self.assertContains(response, 'id="id_full_name"')
+        self.assertContains(response, 'id="id_email"')
+        self.assertContains(response, 'id="id_phone"')
+        self.assertContains(response, 'id="id_shipping_city"')
+        self.assertContains(response, 'id="id_shipping_state"')
+        self.assertContains(response, 'id="id_message"')
+        self.assertContains(response, ">Submit</button>")
+        self.assertNotContains(response, "Continue")
+        self.assertNotContains(response, "data-next")
 
     def test_honeypot_silently_drops_spam(self):
         r = self.client.post(f"/reserve/{self.kitten.slug}/", self.reserve_payload(website="http://spam"))
