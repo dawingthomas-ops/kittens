@@ -67,7 +67,7 @@ services:
       - key: RESEND_INBOUND_SECRET
         sync: false
       - key: DEFAULT_FROM_EMAIL
-        sync: false
+        value: "American Munchkin House <notifications@americanmunchkinhouse.com>"
       - key: ADMIN_NOTIFICATION_EMAIL
         sync: false
       - key: PYTHON_VERSION

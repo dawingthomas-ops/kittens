@@ -279,7 +279,6 @@ if not DEBUG and not TESTING and not SKIP_PRODUCTION_EMAIL_CHECK:
     if EMAIL_BACKEND == "anymail.backends.resend.EmailBackend":
         required_email_settings = {
             "RESEND_API_KEY": RESEND_API_KEY,
-            "RESEND_INBOUND_SECRET": RESEND_INBOUND_SECRET,
             "DEFAULT_FROM_EMAIL": DEFAULT_FROM_EMAIL,
             "ADMIN_NOTIFICATION_EMAIL": ADMIN_NOTIFICATION_EMAIL,
         }
@@ -323,6 +322,17 @@ if not DEBUG and not TESTING and not SKIP_PRODUCTION_EMAIL_CHECK:
             raise ImproperlyConfigured(
                 f"{setting_name} must contain a valid email address."
             ) from exc
+
+    if EMAIL_BACKEND == "anymail.backends.resend.EmailBackend":
+        sender_domain = parseaddr(DEFAULT_FROM_EMAIL)[1].rsplit("@", 1)[-1].casefold()
+        verified_domain = config(
+            "SITE_DOMAIN",
+            default="americanmunchkinhouse.com",
+        ).casefold()
+        if sender_domain != verified_domain:
+            raise ImproperlyConfigured(
+                "DEFAULT_FROM_EMAIL must use the verified Resend domain in SITE_DOMAIN."
+            )
 
 # ---------------------------------------------------------------------------
 # Business rules
