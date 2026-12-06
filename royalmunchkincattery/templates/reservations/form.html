@@ -28,7 +28,6 @@
     {% if kitten.cover_photo %}<img src="{{ kitten.cover_photo.url }}" alt="{{ kitten.alt_text }}" width="320" height="400">{% endif %}
     <h3>{{ kitten.name }}</h3><p class="muted" style="margin:0">{{ kitten.listing_title }}</p>
     <p style="margin:.4rem 0 0"><b class="kc-price">${{ kitten.price|floatformat:0|intcomma }}</b></p>
-    <p class="help-text" style="margin:0">${{ kitten.deposit_amount|floatformat:0 }} deposit holds {{ kitten.name }}</p>
   </aside>
 </div></section>
 {% endblock %}
