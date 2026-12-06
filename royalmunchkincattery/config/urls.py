@@ -49,3 +49,6 @@ if settings.SERVE_LOCAL_MEDIA and not settings.USE_S3:
     urlpatterns += [
         path("media/<path:path>", serve_media, {"document_root": settings.MEDIA_ROOT}),
     ]
+
+if settings.RESEND_INBOUND_SECRET:
+    urlpatterns += [path("anymail/", include("anymail.urls"))]

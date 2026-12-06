@@ -7,7 +7,7 @@ A production-ready Django 5.2 website for introducing Munchkin kittens to prospe
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env        # local: DJANGO_DEBUG=False, SERVE_LOCAL_MEDIA=True, USE_S3=False, SECURE_SSL_REDIRECT=False
+cp .env.example .env        # local: DJANGO_DEBUG=True, SERVE_LOCAL_MEDIA=True, USE_S3=False, SECURE_SSL_REDIRECT=False
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py seed_demo_data     # 8 placeholder kittens with generated art (dev/design review only)
@@ -61,6 +61,8 @@ Individual kitten prices are validated by model validators and a database `CHECK
 - The unused `Post` model had no URLs or templates. It now powers the journal.
 
 ## Deployment
+Resend inbound email delivery uses the signed webhook at `/anymail/resend/inbound/`. Enable receiving for the verified domain or a dedicated inbound subdomain, set its MX record at the DNS provider, and create an `email.received` webhook in Resend. Copy the webhook signing secret to `RESEND_INBOUND_SECRET` in `.env` and Render. Inbound email is forwarded as plain text to `ADMIN_NOTIFICATION_EMAIL`; attachments are not forwarded. Check existing MX records before changing DNS. The `.env` file is git-ignored; never commit API or webhook secrets, and rotate any API key exposed in chat or screenshots.
+
 Same as before: Render (`render.yaml`, `Procfile`), or Docker. Production env example is in `.env.example`. Render Free blocks outbound SMTP on ports 25, 465, and 587, so production uses the Resend API over HTTPS. Verify `americanmunchkinhouse.com` with Resend, create a sending-only API key, and set `RESEND_API_KEY`, `DEFAULT_FROM_EMAIL` to a sender on that verified domain, and `ADMIN_NOTIFICATION_EMAIL` to the site inbox in Render. The app refuses to start in production if its email backend or required credentials/addresses are invalid. Rotate and remove any Gmail App Password previously stored in Render; Gmail SMTP is only suitable for a host that permits outbound SMTP. Remember: with `USE_S3=True` fill in the AWS variables, and run on Postgres if you expect more than light traffic. The default in-memory cache is per-process; use Redis if you add workers and want shared rate limits.
 
 ## Project layout

@@ -258,7 +258,11 @@ EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 EMAIL_TIMEOUT = 10
 RESEND_API_KEY = config("RESEND_API_KEY", default="")
-ANYMAIL = {"RESEND_API_KEY": RESEND_API_KEY}
+RESEND_INBOUND_SECRET = config("RESEND_INBOUND_SECRET", default="")
+ANYMAIL = {
+    "RESEND_API_KEY": RESEND_API_KEY,
+    "RESEND_INBOUND_SECRET": RESEND_INBOUND_SECRET,
+}
 DEFAULT_FROM_EMAIL = config(
     "DEFAULT_FROM_EMAIL",
     default=f"American Munchkin House <{EMAIL_HOST_USER}>" if EMAIL_HOST_USER else "",
@@ -275,6 +279,7 @@ if not DEBUG and not TESTING and not SKIP_PRODUCTION_EMAIL_CHECK:
     if EMAIL_BACKEND == "anymail.backends.resend.EmailBackend":
         required_email_settings = {
             "RESEND_API_KEY": RESEND_API_KEY,
+            "RESEND_INBOUND_SECRET": RESEND_INBOUND_SECRET,
             "DEFAULT_FROM_EMAIL": DEFAULT_FROM_EMAIL,
             "ADMIN_NOTIFICATION_EMAIL": ADMIN_NOTIFICATION_EMAIL,
         }

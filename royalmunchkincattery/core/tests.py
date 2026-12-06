@@ -4,7 +4,9 @@ import uuid
 from datetime import timedelta
 from decimal import Decimal
 from io import BytesIO
+from types import SimpleNamespace
 
+from anymail.inbound import AnymailInboundMessage
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles import finders
@@ -18,6 +20,7 @@ from django.urls import reverse
 from django.utils import timezone
 from PIL import Image
 
+from core.emails import forward_resend_inbound_email
 from core.models import ContactMessage, Post, SiteSettings, WaitlistEntry
 from kittens.matching import best_matches, score_kitten
 from kittens.models import Kitten, Litter
@@ -444,6 +447,28 @@ class FormFlowTests(TestCase):
         self.assertEqual(mail.outbox[0].to, ["owner@example.com"])
         self.assertIn("We received your message", mail.outbox[0].body)
         self.assertIn("New contact message", mail.outbox[0].body)
+
+    def test_resend_inbound_email_is_forwarded_to_admin(self):
+        message = AnymailInboundMessage.construct(
+            from_email="customer@example.com",
+            to="inbox@americanmunchkinhouse.com",
+            subject="Question about a kitten",
+            text="Is the kitten still available?",
+        )
+        forward_resend_inbound_email(
+            sender=None,
+            event=SimpleNamespace(message=message),
+            esp_name="Resend",
+        )
+
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["owner@example.com"])
+        self.assertEqual(
+            mail.outbox[0].subject,
+            "Received email: Question about a kitten",
+        )
+        self.assertIn("From: customer@example.com", mail.outbox[0].body)
+        self.assertIn("Is the kitten still available?", mail.outbox[0].body)
 
     def test_rate_limit_blocks_bursts(self):
         codes = [self.client.post("/contact/", dict(name="", email="x", message="")).status_code for _ in range(12)]
