@@ -3,6 +3,7 @@ services:
     name: royalmunchkincattery
     env: python
     plan: free
+    rootDir: royalmunchkincattery
     buildCommand: |
       pip install --upgrade pip
       pip install -r requirements.txt
